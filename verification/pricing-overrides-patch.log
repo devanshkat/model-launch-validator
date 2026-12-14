@@ -1,0 +1,19 @@
+Pricing override patch verification (Node 22.16.0; available local dependencies).
+Typecheck, lint, format:check, and build passed.
+# tests 28
+# pass 28
+# fail 0
+# all files       |  97.07 |    92.72 |   95.13 | 
+example-provider performance.sample 9: PASS
+{
+  "notice": "SYNTHETIC DEMO — NOT LIVE BENCHMARK DATA",
+  "dir": "/tmp/mlvfix-demo/2026-12-14T18-01-05-878Z-5547269b",
+  "baseline": "/tmp/mlvfix-demo/2026-12-14T18-01-05-878Z-5547269b/runs/2026-12-14T18-01-05-915Z-7b5b5690",
+  "baselineVerdict": "READY",
+  "candidate": "/tmp/mlvfix-demo/2026-12-14T18-01-05-878Z-5547269b/runs/2026-12-14T18-01-05-947Z-790381ec",
+  "candidateVerdict": "BLOCKED",
+  "comparison": "/tmp/mlvfix-demo/2026-12-14T18-01-05-878Z-5547269b/comparisons/2026-12-14T18-01-05-965Z-8f607138",
+  "outcome": "REGRESSION"
+}
+
+Docker and public API not tested in this environment. No paid inference.

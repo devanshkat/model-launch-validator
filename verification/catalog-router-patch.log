@@ -1,0 +1,22 @@
+Node v22.16.0
+
+Commands completed: npm run format, npm run typecheck, npm run lint, npm run format:check, npm run test:coverage (includes build), node dist/cli.js demo --out /tmp/mlv-catalog-demo
+
+# tests 30
+# pass 30
+# fail 0
+# all files       |  97.15 |    92.79 |   94.80 | 
+example-provider performance.sample 6: PASS
+example-provider performance.sample 7: PASS
+example-provider performance.sample 8: PASS
+example-provider performance.sample 9: PASS
+{
+  "notice": "SYNTHETIC DEMO — NOT LIVE BENCHMARK DATA",
+  "dir": "/tmp/mlv-catalog-demo/2026-12-14T18-05-19-611Z-1a61a0f1",
+  "baseline": "/tmp/mlv-catalog-demo/2026-12-14T18-05-19-611Z-1a61a0f1/runs/2026-12-14T18-05-19-668Z-df6e200f",
+  "baselineVerdict": "READY",
+  "candidate": "/tmp/mlv-catalog-demo/2026-12-14T18-05-19-611Z-1a61a0f1/runs/2026-12-14T18-05-19-722Z-e7d3d2fa",
+  "candidateVerdict": "BLOCKED",
+  "comparison": "/tmp/mlv-catalog-demo/2026-12-14T18-05-19-611Z-1a61a0f1/comparisons/2026-12-14T18-05-19-753Z-0701cf8d",
+  "outcome": "REGRESSION"
+}

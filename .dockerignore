@@ -1,0 +1,13 @@
+.git
+node_modules
+dist
+coverage
+runs
+comparisons
+output
+examples/demo
+.env*
+!.env.example
+*.log
+*.zip
+.npmrc

@@ -1,0 +1,176 @@
+
+> model-launch-validator@1.0.0 test
+> npm run build --silent && node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: SSE split UTF-8, CRLF, comments, multiline data, usage-only and zero cost
+ok 1 - SSE split UTF-8, CRLF, comments, multiline data, usage-only and zero cost
+  ---
+  duration_ms: 30.831395
+  type: 'test'
+  ...
+# Subtest: SSE tool delta assembly
+ok 2 - SSE tool delta assembly
+  ---
+  duration_ms: 1.487371
+  type: 'test'
+  ...
+# Subtest: SSE truncated, malformed, midstream errors and limits
+ok 3 - SSE truncated, malformed, midstream errors and limits
+  ---
+  duration_ms: 4.706168
+  type: 'test'
+  ...
+# Subtest: ordinary JSON and usage shapes
+ok 4 - ordinary JSON and usage shapes
+  ---
+  duration_ms: 0.700571
+  type: 'test'
+  ...
+# Subtest: HTTP errors, numeric/date retry-after, no POST retry, bounded GET retry
+ok 5 - HTTP errors, numeric/date retry-after, no POST retry, bounded GET retry
+  ---
+  duration_ms: 24.32776
+  type: 'test'
+  ...
+# Subtest: generation reconciliation uses usage precedence and bounded retries
+ok 6 - generation reconciliation uses usage precedence and bounded retries
+  ---
+  duration_ms: 3.93997
+  type: 'test'
+  ...
+# Subtest: abort and timeout during response body, not just headers
+ok 7 - abort and timeout during response body, not just headers
+  ---
+  duration_ms: 13.423935
+  type: 'test'
+  ...
+# Subtest: config defaults, strict keys, caps, overrides, canonical hash
+ok 8 - config defaults, strict keys, caps, overrides, canonical hash
+  ---
+  duration_ms: 14.103033
+  type: 'test'
+  ...
+# Subtest: dataset validation and all quality fixtures
+ok 9 - dataset validation and all quality fixtures
+  ---
+  duration_ms: 0.679449
+  type: 'test'
+  ...
+# Subtest: decimal arithmetic and nearest-rank percentiles
+ok 10 - decimal arithmetic and nearest-rank percentiles
+  ---
+  duration_ms: 0.996364
+  type: 'test'
+  ...
+# Subtest: catalog exact lookup, paging, metadata and capabilities
+ok 11 - catalog exact lookup, paging, metadata and capabilities
+  ---
+  duration_ms: 3.331005
+  type: 'test'
+  ...
+# Subtest: plan preflight, pinned settings, known and unknown support
+ok 12 - plan preflight, pinned settings, known and unknown support
+  ---
+  duration_ms: 5.994061
+  type: 'test'
+  ...
+# Subtest: budget reservation and scheduler rolling window, bounded pool
+ok 13 - budget reservation and scheduler rolling window, bounded pool
+  ---
+  duration_ms: 8.156754
+  type: 'test'
+  ...
+# Subtest: compatibility assertions distinguish diagnostic and semantic checks
+ok 14 - compatibility assertions distinguish diagnostic and semantic checks
+  ---
+  duration_ms: 0.945288
+  type: 'test'
+  ...
+# Subtest: secrets and markdown escaping
+ok 15 - secrets and markdown escaping
+  ---
+  duration_ms: 1.34056
+  type: 'test'
+  ...
+# Subtest: fixture transport discovery is independent of network
+ok 16 - fixture transport discovery is independent of network
+  ---
+  duration_ms: 39.544784
+  type: 'test'
+  ...
+# Subtest: full run and demo evidence: baseline ready, candidate blocked, comparison regression
+ok 17 - full run and demo evidence: baseline ready, candidate blocked, comparison regression
+  ---
+  duration_ms: 51.038494
+  type: 'test'
+  ...
+# Subtest: optional unsupported is allowed, required unsupported blocks, unknown support fails closed
+ok 18 - optional unsupported is allowed, required unsupported blocks, unknown support fails closed
+  ---
+  duration_ms: 43.164323
+  type: 'test'
+  ...
+# Subtest: auth, credit, rate limits and budget stop preserve evidence
+ok 19 - auth, credit, rate limits and budget stop preserve evidence
+  ---
+  duration_ms: 38.943221
+  type: 'test'
+  ...
+# Subtest: abort saves partial and prevents subsequent calls
+ok 20 - abort saves partial and prevents subsequent calls
+  ---
+  duration_ms: 13.555953
+  type: 'test'
+  ...
+# Subtest: missing telemetry, mismatch, incomplete streams, tool dependency, cost coverage
+ok 21 - missing telemetry, mismatch, incomplete streams, tool dependency, cost coverage
+  ---
+  duration_ms: 62.471743
+  type: 'test'
+  ...
+# Subtest: verdict exact threshold boundary and failed quality denominator
+ok 22 - verdict exact threshold boundary and failed quality denominator
+  ---
+  duration_ms: 0.96036
+  type: 'test'
+  ...
+# Subtest: comparison incompatible dataset, settings, mode, model, missing cost, zero, metadata diff
+ok 23 - comparison incompatible dataset, settings, mode, model, missing cost, zero, metadata diff
+  ---
+  duration_ms: 6.312347
+  type: 'test'
+  ...
+# Subtest: artifact validation and partial JSONL recovery
+ok 24 - artifact validation and partial JSONL recovery
+  ---
+  duration_ms: 6.428862
+  type: 'test'
+  ...
+# Subtest: CLI help/version/opt-in/error/report/compare/demo exit codes offline
+ok 25 - CLI help/version/opt-in/error/report/compare/demo exit codes offline
+  ---
+  duration_ms: 961.522964
+  type: 'test'
+  ...
+# Subtest: discovery fixture through client
+ok 26 - discovery fixture through client
+  ---
+  duration_ms: 0.991688
+  type: 'test'
+  ...
+# Subtest: CLI list/inspect/plan and explicit live run against intercepted API only
+ok 27 - CLI list/inspect/plan and explicit live run against intercepted API only
+  ---
+  duration_ms: 668.556669
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2090.870807

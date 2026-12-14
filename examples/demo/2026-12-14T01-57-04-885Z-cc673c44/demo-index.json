@@ -1,0 +1,10 @@
+{
+  "notice": "SYNTHETIC DEMO — NOT LIVE BENCHMARK DATA",
+  "dir": "examples/demo/2026-12-14T01-57-04-885Z-cc673c44",
+  "baseline": "examples/demo/2026-12-14T01-57-04-885Z-cc673c44/runs/2026-12-14T01-57-04-920Z-537e138a",
+  "baselineVerdict": "READY",
+  "candidate": "examples/demo/2026-12-14T01-57-04-885Z-cc673c44/runs/2026-12-14T01-57-04-951Z-aa2ee255",
+  "candidateVerdict": "BLOCKED",
+  "comparison": "examples/demo/2026-12-14T01-57-04-885Z-cc673c44/comparisons/2026-12-14T01-57-04-971Z-9518bb2b",
+  "outcome": "REGRESSION"
+}

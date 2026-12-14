@@ -1,0 +1,7 @@
+# Curated live evaluation evidence
+
+Observed December 14, 2026, through the public OpenRouter API: `openai/gpt-4o-mini`, pinned provider `openai`. One completed run: 24 inference requests and one local metadata check. The recorded verdict was **BLOCKED** (six of eight strict quality assertions passed; minimum 80%). All five compatibility checks and all ten measured performance requests passed.
+
+[observations.csv](observations.csv) is a column-selected export of the original user-provided `attempts.jsonl`. It omits generation IDs, exact per-request timestamps, messages, raw responses, and other unneeded fields. Blank cells mean unavailable or not applicable; zero is measured zero. It is a publication snapshot, **not** a complete replayable run directory or evidence of a second evaluation. Complete raw run directories remain private and ignored by Git.
+
+The recorded p95 elapsed time is 6,976.580 ms, p95 first visible text is 993.085 ms, and sum of API-reported costs is $0.00146955 (all costs known). Warmup is included in spending, not measured performance statistics. See the [main README](../../README.md#live-evaluation-capability-support-is-not-output-reliability) for the two separate diagnostic responses and their limitations. The 10 performance samples and 8 quality tasks are not a production SLA or a general model benchmark. No new inference was performed to produce this export.

@@ -1,0 +1,389 @@
+{
+  "schemaVersion": 1,
+  "fixtureVersion": "launch-fixtures.v1",
+  "datasetHash": "1117c0d5c6aeb3fe9db84c7fd50b73de633e7b2d130d0a540e09ea61d27dff06",
+  "dataset": {
+    "version": "text-quality.v1",
+    "description": "Eight synthetic deterministic scoring fixtures",
+    "cases": [
+      {
+        "id": "q01",
+        "category": "arithmetic",
+        "prompt": "What is 17 * 23? Output only the integer.",
+        "matcher": "exact",
+        "expected": "391",
+        "maxCompletionTokens": 64
+      },
+      {
+        "id": "q02",
+        "category": "arithmetic",
+        "prompt": "What is the least common multiple of 12 and 18? Output only the integer.",
+        "matcher": "exact",
+        "expected": "36",
+        "maxCompletionTokens": 64
+      },
+      {
+        "id": "q03",
+        "category": "code",
+        "prompt": "Given Python code `x = [1, 2, 3]; print(x[::-1][0])`, what is printed? Output only the integer.",
+        "matcher": "exact",
+        "expected": "3",
+        "maxCompletionTokens": 64
+      },
+      {
+        "id": "q04",
+        "category": "code",
+        "prompt": "Given Python code `print(sum(range(5)))`, what is printed? Output only the integer.",
+        "matcher": "exact",
+        "expected": "10",
+        "maxCompletionTokens": 64
+      },
+      {
+        "id": "q05",
+        "category": "format",
+        "prompt": "Return the three words red, blue, green in alphabetical order, separated by commas without spaces. Output only the resulting string.",
+        "matcher": "exact",
+        "expected": "blue,green,red",
+        "maxCompletionTokens": 64
+      },
+      {
+        "id": "q06",
+        "category": "format",
+        "prompt": "Reply with exactly the lowercase word verified and no punctuation.",
+        "matcher": "exact",
+        "expected": "verified",
+        "maxCompletionTokens": 64
+      },
+      {
+        "id": "q07",
+        "category": "json",
+        "prompt": "Record: order 42, status shipped. Return only a JSON object with keys id (integer) and status (string).",
+        "matcher": "json",
+        "expected": {
+          "id": 42,
+          "status": "shipped"
+        },
+        "maxCompletionTokens": 64
+      },
+      {
+        "id": "q08",
+        "category": "arithmetic",
+        "prompt": "A box contains 4 red balls and 6 blue balls. What is the probability of drawing a red ball? Output only the reduced fraction.",
+        "matcher": "exact",
+        "expected": "2/5",
+        "maxCompletionTokens": 64
+      }
+    ]
+  },
+  "configHash": "1b5bee6610137d7cd32c2978dc10b3d0598b3bf8c924fc8cad2987dd87d58c4c",
+  "benchmarkPrompt": "Write 12 numbered, one-sentence tips for keeping a software project's documentation accurate. Use plain text and no introduction.",
+  "targets": [
+    {
+      "target": {
+        "modelId": "example/launch-model",
+        "providerTag": "example-provider",
+        "mode": "pinned"
+      },
+      "endpoints": [
+        {
+          "tag": "example-provider",
+          "provider_name": "Example Provider",
+          "supported_parameters": [
+            "max_tokens",
+            "temperature",
+            "tools",
+            "tool_choice",
+            "response_format",
+            "structured_outputs"
+          ],
+          "pricing": {
+            "prompt": "0.000001",
+            "completion": "0.000002",
+            "request": "0"
+          },
+          "context_length": 16384,
+          "max_completion_tokens": 4096,
+          "max_prompt_tokens": 12000
+        }
+      ],
+      "temperature": 0,
+      "tools": "yes",
+      "structured": "yes",
+      "forced": true,
+      "items": [
+        {
+          "checkId": "metadata",
+          "phase": "metadata",
+          "sampleIndex": null,
+          "skip": null,
+          "blocking": false,
+          "estimatedCostUsd": null
+        },
+        {
+          "checkId": "chat.basic",
+          "phase": "compatibility",
+          "sampleIndex": null,
+          "skip": null,
+          "blocking": false,
+          "estimatedCostUsd": "0.001536"
+        },
+        {
+          "checkId": "stream.basic",
+          "phase": "compatibility",
+          "sampleIndex": null,
+          "skip": null,
+          "blocking": false,
+          "estimatedCostUsd": "0.001536"
+        },
+        {
+          "checkId": "tools.call",
+          "phase": "compatibility",
+          "sampleIndex": null,
+          "skip": null,
+          "blocking": false,
+          "estimatedCostUsd": "0.001536"
+        },
+        {
+          "checkId": "tools.roundtrip",
+          "phase": "compatibility",
+          "sampleIndex": null,
+          "skip": null,
+          "blocking": false,
+          "estimatedCostUsd": "0.001536"
+        },
+        {
+          "checkId": "structured.schema",
+          "phase": "compatibility",
+          "sampleIndex": null,
+          "skip": null,
+          "blocking": false,
+          "estimatedCostUsd": "0.001536"
+        },
+        {
+          "checkId": "quality.q01",
+          "phase": "quality",
+          "sampleIndex": null,
+          "skip": null,
+          "blocking": false,
+          "estimatedCostUsd": "0.001152",
+          "fixture": {
+            "id": "q01",
+            "category": "arithmetic",
+            "prompt": "What is 17 * 23? Output only the integer.",
+            "matcher": "exact",
+            "expected": "391",
+            "maxCompletionTokens": 64
+          }
+        },
+        {
+          "checkId": "quality.q02",
+          "phase": "quality",
+          "sampleIndex": null,
+          "skip": null,
+          "blocking": false,
+          "estimatedCostUsd": "0.001152",
+          "fixture": {
+            "id": "q02",
+            "category": "arithmetic",
+            "prompt": "What is the least common multiple of 12 and 18? Output only the integer.",
+            "matcher": "exact",
+            "expected": "36",
+            "maxCompletionTokens": 64
+          }
+        },
+        {
+          "checkId": "quality.q03",
+          "phase": "quality",
+          "sampleIndex": null,
+          "skip": null,
+          "blocking": false,
+          "estimatedCostUsd": "0.001152",
+          "fixture": {
+            "id": "q03",
+            "category": "code",
+            "prompt": "Given Python code `x = [1, 2, 3]; print(x[::-1][0])`, what is printed? Output only the integer.",
+            "matcher": "exact",
+            "expected": "3",
+            "maxCompletionTokens": 64
+          }
+        },
+        {
+          "checkId": "quality.q04",
+          "phase": "quality",
+          "sampleIndex": null,
+          "skip": null,
+          "blocking": false,
+          "estimatedCostUsd": "0.001152",
+          "fixture": {
+            "id": "q04",
+            "category": "code",
+            "prompt": "Given Python code `print(sum(range(5)))`, what is printed? Output only the integer.",
+            "matcher": "exact",
+            "expected": "10",
+            "maxCompletionTokens": 64
+          }
+        },
+        {
+          "checkId": "quality.q05",
+          "phase": "quality",
+          "sampleIndex": null,
+          "skip": null,
+          "blocking": false,
+          "estimatedCostUsd": "0.001152",
+          "fixture": {
+            "id": "q05",
+            "category": "format",
+            "prompt": "Return the three words red, blue, green in alphabetical order, separated by commas without spaces. Output only the resulting string.",
+            "matcher": "exact",
+            "expected": "blue,green,red",
+            "maxCompletionTokens": 64
+          }
+        },
+        {
+          "checkId": "quality.q06",
+          "phase": "quality",
+          "sampleIndex": null,
+          "skip": null,
+          "blocking": false,
+          "estimatedCostUsd": "0.001152",
+          "fixture": {
+            "id": "q06",
+            "category": "format",
+            "prompt": "Reply with exactly the lowercase word verified and no punctuation.",
+            "matcher": "exact",
+            "expected": "verified",
+            "maxCompletionTokens": 64
+          }
+        },
+        {
+          "checkId": "quality.q07",
+          "phase": "quality",
+          "sampleIndex": null,
+          "skip": null,
+          "blocking": false,
+          "estimatedCostUsd": "0.001152",
+          "fixture": {
+            "id": "q07",
+            "category": "json",
+            "prompt": "Record: order 42, status shipped. Return only a JSON object with keys id (integer) and status (string).",
+            "matcher": "json",
+            "expected": {
+              "id": 42,
+              "status": "shipped"
+            },
+            "maxCompletionTokens": 64
+          }
+        },
+        {
+          "checkId": "quality.q08",
+          "phase": "quality",
+          "sampleIndex": null,
+          "skip": null,
+          "blocking": false,
+          "estimatedCostUsd": "0.001152",
+          "fixture": {
+            "id": "q08",
+            "category": "arithmetic",
+            "prompt": "A box contains 4 red balls and 6 blue balls. What is the probability of drawing a red ball? Output only the reduced fraction.",
+            "matcher": "exact",
+            "expected": "2/5",
+            "maxCompletionTokens": 64
+          }
+        },
+        {
+          "checkId": "performance.warmup",
+          "phase": "warmup",
+          "sampleIndex": 0,
+          "skip": null,
+          "blocking": false,
+          "estimatedCostUsd": "0.001536"
+        },
+        {
+          "checkId": "performance.sample",
+          "phase": "performance",
+          "sampleIndex": 0,
+          "skip": null,
+          "blocking": false,
+          "estimatedCostUsd": "0.001536"
+        },
+        {
+          "checkId": "performance.sample",
+          "phase": "performance",
+          "sampleIndex": 1,
+          "skip": null,
+          "blocking": false,
+          "estimatedCostUsd": "0.001536"
+        },
+        {
+          "checkId": "performance.sample",
+          "phase": "performance",
+          "sampleIndex": 2,
+          "skip": null,
+          "blocking": false,
+          "estimatedCostUsd": "0.001536"
+        },
+        {
+          "checkId": "performance.sample",
+          "phase": "performance",
+          "sampleIndex": 3,
+          "skip": null,
+          "blocking": false,
+          "estimatedCostUsd": "0.001536"
+        },
+        {
+          "checkId": "performance.sample",
+          "phase": "performance",
+          "sampleIndex": 4,
+          "skip": null,
+          "blocking": false,
+          "estimatedCostUsd": "0.001536"
+        },
+        {
+          "checkId": "performance.sample",
+          "phase": "performance",
+          "sampleIndex": 5,
+          "skip": null,
+          "blocking": false,
+          "estimatedCostUsd": "0.001536"
+        },
+        {
+          "checkId": "performance.sample",
+          "phase": "performance",
+          "sampleIndex": 6,
+          "skip": null,
+          "blocking": false,
+          "estimatedCostUsd": "0.001536"
+        },
+        {
+          "checkId": "performance.sample",
+          "phase": "performance",
+          "sampleIndex": 7,
+          "skip": null,
+          "blocking": false,
+          "estimatedCostUsd": "0.001536"
+        },
+        {
+          "checkId": "performance.sample",
+          "phase": "performance",
+          "sampleIndex": 8,
+          "skip": null,
+          "blocking": false,
+          "estimatedCostUsd": "0.001536"
+        },
+        {
+          "checkId": "performance.sample",
+          "phase": "performance",
+          "sampleIndex": 9,
+          "skip": null,
+          "blocking": false,
+          "estimatedCostUsd": "0.001536"
+        }
+      ],
+      "estimate": "0.033792",
+      "warnings": []
+    }
+  ],
+  "maxRequests": 24,
+  "estimatedCostUsd": "0.033792",
+  "review": []
+}

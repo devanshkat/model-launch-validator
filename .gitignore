@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+/runs/
+/comparisons/
+/output/
+.env*
+!.env.example
+.npmrc
+*.zip

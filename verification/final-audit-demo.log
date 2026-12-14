@@ -1,0 +1,10 @@
+{
+  "notice": "SYNTHETIC DEMO — NOT LIVE BENCHMARK DATA",
+  "dir": "/tmp/mlv-final-demo/2026-12-14T18-39-18-355Z-6ea55020",
+  "baseline": "/tmp/mlv-final-demo/2026-12-14T18-39-18-355Z-6ea55020/runs/2026-12-14T18-39-18-394Z-8645ed7f",
+  "baselineVerdict": "READY",
+  "candidate": "/tmp/mlv-final-demo/2026-12-14T18-39-18-355Z-6ea55020/runs/2026-12-14T18-39-18-437Z-072572d8",
+  "candidateVerdict": "BLOCKED",
+  "comparison": "/tmp/mlv-final-demo/2026-12-14T18-39-18-355Z-6ea55020/comparisons/2026-12-14T18-39-18-467Z-1183d958",
+  "outcome": "REGRESSION"
+}

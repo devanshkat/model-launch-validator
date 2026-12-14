@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "runId": "2026-12-14T01-57-04-920Z-537e138a",
+  "mode": "demo",
+  "startedAt": "2026-12-14T01:57:04.920Z",
+  "completedAt": "2026-12-14T01:57:04.943Z",
+  "status": "completed",
+  "toolVersion": "1.0.0",
+  "nodeVersion": "v22.16.0",
+  "os": "linux",
+  "configHash": "1b5bee6610137d7cd32c2978dc10b3d0598b3bf8c924fc8cad2987dd87d58c4c",
+  "datasetHash": "1117c0d5c6aeb3fe9db84c7fd50b73de633e7b2d130d0a540e09ea61d27dff06",
+  "fixtureVersion": "launch-fixtures.v1",
+  "notice": "SYNTHETIC DEMO — NOT LIVE BENCHMARK DATA"
+}

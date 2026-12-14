@@ -1,0 +1,219 @@
+
+> model-launch-validator@1.0.0 test:coverage
+> npm run build --silent && node --experimental-test-coverage --test-coverage-include='dist/**/*.js' --test-coverage-lines=80 --test-coverage-branches=75 --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: SSE split UTF-8, CRLF, comments, multiline data, usage-only and zero cost
+ok 1 - SSE split UTF-8, CRLF, comments, multiline data, usage-only and zero cost
+  ---
+  duration_ms: 61.526563
+  type: 'test'
+  ...
+# Subtest: SSE tool delta assembly
+ok 2 - SSE tool delta assembly
+  ---
+  duration_ms: 3.555424
+  type: 'test'
+  ...
+# Subtest: SSE truncated, malformed, midstream errors and limits
+ok 3 - SSE truncated, malformed, midstream errors and limits
+  ---
+  duration_ms: 6.706736
+  type: 'test'
+  ...
+# Subtest: ordinary JSON and usage shapes
+ok 4 - ordinary JSON and usage shapes
+  ---
+  duration_ms: 0.77444
+  type: 'test'
+  ...
+# Subtest: HTTP errors, numeric/date retry-after, no POST retry, bounded GET retry
+ok 5 - HTTP errors, numeric/date retry-after, no POST retry, bounded GET retry
+  ---
+  duration_ms: 29.235236
+  type: 'test'
+  ...
+# Subtest: generation reconciliation uses usage precedence and bounded retries
+ok 6 - generation reconciliation uses usage precedence and bounded retries
+  ---
+  duration_ms: 2.871641
+  type: 'test'
+  ...
+# Subtest: abort and timeout during response body, not just headers
+ok 7 - abort and timeout during response body, not just headers
+  ---
+  duration_ms: 14.281135
+  type: 'test'
+  ...
+# Subtest: config defaults, strict keys, caps, overrides, canonical hash
+ok 8 - config defaults, strict keys, caps, overrides, canonical hash
+  ---
+  duration_ms: 14.66162
+  type: 'test'
+  ...
+# Subtest: dataset validation and all quality fixtures
+ok 9 - dataset validation and all quality fixtures
+  ---
+  duration_ms: 0.448658
+  type: 'test'
+  ...
+# Subtest: decimal arithmetic and nearest-rank percentiles
+ok 10 - decimal arithmetic and nearest-rank percentiles
+  ---
+  duration_ms: 1.513998
+  type: 'test'
+  ...
+# Subtest: catalog exact lookup, paging, metadata and capabilities
+ok 11 - catalog exact lookup, paging, metadata and capabilities
+  ---
+  duration_ms: 6.772876
+  type: 'test'
+  ...
+# Subtest: plan preflight, pinned settings, known and unknown support
+ok 12 - plan preflight, pinned settings, known and unknown support
+  ---
+  duration_ms: 11.279558
+  type: 'test'
+  ...
+# Subtest: budget reservation and scheduler rolling window, bounded pool
+ok 13 - budget reservation and scheduler rolling window, bounded pool
+  ---
+  duration_ms: 9.676575
+  type: 'test'
+  ...
+# Subtest: compatibility assertions distinguish diagnostic and semantic checks
+ok 14 - compatibility assertions distinguish diagnostic and semantic checks
+  ---
+  duration_ms: 2.207426
+  type: 'test'
+  ...
+# Subtest: secrets and markdown escaping
+ok 15 - secrets and markdown escaping
+  ---
+  duration_ms: 1.634631
+  type: 'test'
+  ...
+# Subtest: fixture transport discovery is independent of network
+ok 16 - fixture transport discovery is independent of network
+  ---
+  duration_ms: 42.578034
+  type: 'test'
+  ...
+# Subtest: full run and demo evidence: baseline ready, candidate blocked, comparison regression
+ok 17 - full run and demo evidence: baseline ready, candidate blocked, comparison regression
+  ---
+  duration_ms: 81.412343
+  type: 'test'
+  ...
+# Subtest: optional unsupported is allowed, required unsupported blocks, unknown support fails closed
+ok 18 - optional unsupported is allowed, required unsupported blocks, unknown support fails closed
+  ---
+  duration_ms: 65.03167
+  type: 'test'
+  ...
+# Subtest: auth, credit, rate limits and budget stop preserve evidence
+ok 19 - auth, credit, rate limits and budget stop preserve evidence
+  ---
+  duration_ms: 73.87049
+  type: 'test'
+  ...
+# Subtest: abort saves partial and prevents subsequent calls
+ok 20 - abort saves partial and prevents subsequent calls
+  ---
+  duration_ms: 23.110199
+  type: 'test'
+  ...
+# Subtest: missing telemetry, mismatch, incomplete streams, tool dependency, cost coverage
+ok 21 - missing telemetry, mismatch, incomplete streams, tool dependency, cost coverage
+  ---
+  duration_ms: 83.834104
+  type: 'test'
+  ...
+# Subtest: verdict exact threshold boundary and failed quality denominator
+ok 22 - verdict exact threshold boundary and failed quality denominator
+  ---
+  duration_ms: 1.193003
+  type: 'test'
+  ...
+# Subtest: comparison incompatible dataset, settings, mode, model, missing cost, zero, metadata diff
+ok 23 - comparison incompatible dataset, settings, mode, model, missing cost, zero, metadata diff
+  ---
+  duration_ms: 9.256801
+  type: 'test'
+  ...
+# Subtest: artifact validation and partial JSONL recovery
+ok 24 - artifact validation and partial JSONL recovery
+  ---
+  duration_ms: 7.874732
+  type: 'test'
+  ...
+# Subtest: CLI help/version/opt-in/error/report/compare/demo exit codes offline
+ok 25 - CLI help/version/opt-in/error/report/compare/demo exit codes offline
+  ---
+  duration_ms: 1136.509272
+  type: 'test'
+  ...
+# Subtest: discovery fixture through client
+ok 26 - discovery fixture through client
+  ---
+  duration_ms: 1.297972
+  type: 'test'
+  ...
+# Subtest: CLI list/inspect/plan and explicit live run against intercepted API only
+ok 27 - CLI list/inspect/plan and explicit live run against intercepted API only
+  ---
+  duration_ms: 792.20845
+  type: 'test'
+  ...
+(node:2283) ExperimentalWarning: glob is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2606.829399
+# start of coverage report
+# --------------------------------------------------------------------------------
+# file            | line % | branch % | funcs % | uncovered lines
+# --------------------------------------------------------------------------------
+# dist            |        |          |         | 
+#  api            |        |          |         | 
+#   client.js     | 100.00 |   100.00 |   87.50 | 
+#   errors.js     | 100.00 |   100.00 |  100.00 | 
+#   schemas.js    | 100.00 |    89.19 |  100.00 | 
+#   sse.js        | 100.00 |    92.86 |   66.67 | 
+#  checks         |        |          |         | 
+#   registry.js   | 100.00 |    98.25 |  100.00 | 
+#  cli.js         |  93.14 |    65.38 |   84.21 | 69-75
+#  config.js      | 100.00 |   100.00 |  100.00 | 
+#  demo           |        |          |         | 
+#   scenario.js   | 100.00 |    83.33 |  100.00 | 
+#   transport.js  |  93.41 |    88.24 |  100.00 | 32-37
+#  discovery      |        |          |         | 
+#   catalog.js    |  96.47 |    87.27 |  100.00 | 47-48 60
+#  metrics        |        |          |         | 
+#   cost.js       | 100.00 |   100.00 |  100.00 | 
+#   statistics.js | 100.00 |   100.00 |  100.00 | 
+#  planning       |        |          |         | 
+#   budget.js     | 100.00 |   100.00 |  100.00 | 
+#   planner.js    | 100.00 |    95.92 |  100.00 | 
+#  reports        |        |          |         | 
+#   aggregate.js  | 100.00 |    90.63 |  100.00 | 
+#   compare.js    | 100.00 |    87.80 |   89.47 | 
+#   markdown.js   | 100.00 |    85.71 |   87.50 | 
+#   release.js    | 100.00 |    94.29 |  100.00 | 
+#  runner         |        |          |         | 
+#   runner.js     |  84.44 |    88.24 |  100.00 | 55-59 61-64 66-69 71-75 131-133
+#   scheduler.js  | 100.00 |   100.00 |   90.91 | 
+#  storage        |        |          |         | 
+#   redact.js     | 100.00 |   100.00 |  100.00 | 
+#   run-store.js  |  98.78 |    83.05 |   92.31 | 163-164
+#  types.js       |  74.51 |    96.55 |   91.67 | 5-17
+# --------------------------------------------------------------------------------
+# all files       |  96.97 |    92.37 |   95.04 | 
+# --------------------------------------------------------------------------------
+# end of coverage report

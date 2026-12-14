@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-14T01:57:04.951Z",
+  "model": {
+    "id": "example/launch-model",
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ],
+    "context_length": 16384,
+    "max_completion_tokens": 4096,
+    "supported_parameters": [
+      "max_tokens",
+      "temperature",
+      "tools",
+      "tool_choice",
+      "response_format",
+      "structured_outputs"
+    ],
+    "pricing": {
+      "prompt": "0.000001",
+      "completion": "0.000002",
+      "request": "0"
+    }
+  },
+  "endpoints": [
+    {
+      "tag": "example-provider",
+      "provider_name": "Example Provider",
+      "supported_parameters": [
+        "max_tokens",
+        "temperature",
+        "tools",
+        "tool_choice",
+        "response_format",
+        "structured_outputs"
+      ],
+      "pricing": {
+        "prompt": "0.000001",
+        "completion": "0.000002",
+        "request": "0"
+      },
+      "context_length": 16384,
+      "max_completion_tokens": 4096,
+      "max_prompt_tokens": 12000
+    }
+  ]
+}

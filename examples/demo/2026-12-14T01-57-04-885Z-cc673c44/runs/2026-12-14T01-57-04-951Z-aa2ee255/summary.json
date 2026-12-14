@@ -1,0 +1,1358 @@
+{
+  "schemaVersion": 1,
+  "notice": "SYNTHETIC DEMO — NOT LIVE BENCHMARK DATA",
+  "runId": "2026-12-14T01-57-04-951Z-aa2ee255",
+  "verdict": "BLOCKED",
+  "mode": "demo",
+  "status": "completed",
+  "thresholds": {
+    "minPerformanceSuccessRate": 0.95,
+    "minQualityPassRate": 0.8,
+    "maxP95TtftMs": 3000,
+    "maxP95LatencyMs": 15000,
+    "minPerformanceSamples": 10,
+    "maxP95RegressionFraction": 0.25,
+    "maxMeanCostRegressionFraction": 0.25,
+    "maxQualityDropFraction": 0.1
+  },
+  "plannedRequests": 24,
+  "estimatedCostUsd": "0.033792",
+  "requests": 24,
+  "targets": [
+    {
+      "target": {
+        "modelId": "example/launch-model",
+        "providerTag": "example-provider",
+        "mode": "pinned"
+      },
+      "verdict": "BLOCKED",
+      "findings": [
+        {
+          "severity": "blocker",
+          "code": "p95_latency",
+          "target": {
+            "modelId": "example/launch-model",
+            "providerTag": "example-provider",
+            "mode": "pinned"
+          },
+          "check": "performance.sample",
+          "evidence": "1:performance.sample:0",
+          "observed": 17000,
+          "threshold": 15000,
+          "action": "Investigate threshold failure"
+        },
+        {
+          "severity": "blocker",
+          "code": "p95_ttft",
+          "target": {
+            "modelId": "example/launch-model",
+            "providerTag": "example-provider",
+            "mode": "pinned"
+          },
+          "check": "performance.sample",
+          "evidence": "1:performance.sample:0",
+          "observed": 4000,
+          "threshold": 3000,
+          "action": "Investigate threshold failure"
+        },
+        {
+          "severity": "info",
+          "code": "small_sample",
+          "target": {
+            "modelId": "example/launch-model",
+            "providerTag": "example-provider",
+            "mode": "pinned"
+          },
+          "check": null,
+          "evidence": null,
+          "observed": null,
+          "threshold": null,
+          "action": "Nearest-rank p95 unstable with fewer than 20 samples"
+        }
+      ],
+      "attempts": [
+        {
+          "schemaVersion": 1,
+          "attemptId": "1:metadata:0",
+          "target": {
+            "modelId": "example/launch-model",
+            "providerTag": "example-provider",
+            "mode": "pinned"
+          },
+          "checkId": "metadata",
+          "phase": "metadata",
+          "sampleIndex": null,
+          "status": "PASS",
+          "reasonCode": null,
+          "message": null,
+          "startedAt": null,
+          "completedAt": null,
+          "dispatched": false,
+          "httpStatus": null,
+          "generationId": null,
+          "actualModel": null,
+          "actualProvider": null,
+          "attribution": "not_applicable",
+          "finishReason": null,
+          "elapsedMs": null,
+          "ttftMs": null,
+          "lastTextMs": null,
+          "promptTokens": null,
+          "completionTokens": null,
+          "totalTokens": null,
+          "cachedTokens": null,
+          "costUsd": null,
+          "costSource": "not_applicable",
+          "estimatedCostUsd": null,
+          "assertions": [
+            {
+              "id": "catalog",
+              "passed": true,
+              "detail": "Exact text model, endpoint mapping, context and price metadata validated during plan"
+            }
+          ]
+        },
+        {
+          "schemaVersion": 1,
+          "attemptId": "1:chat.basic:0",
+          "target": {
+            "modelId": "example/launch-model",
+            "providerTag": "example-provider",
+            "mode": "pinned"
+          },
+          "checkId": "chat.basic",
+          "phase": "compatibility",
+          "sampleIndex": null,
+          "status": "PASS",
+          "reasonCode": null,
+          "message": null,
+          "startedAt": "2026-12-14T01:57:04.953Z",
+          "completedAt": "2026-12-14T01:57:04.953Z",
+          "dispatched": true,
+          "httpStatus": 200,
+          "generationId": "gen-synthetic-1",
+          "actualModel": "example/launch-model",
+          "actualProvider": "Example Provider",
+          "attribution": "verified",
+          "finishReason": "stop",
+          "elapsedMs": 220,
+          "ttftMs": null,
+          "lastTextMs": null,
+          "promptTokens": 40,
+          "completionTokens": 12,
+          "totalTokens": 52,
+          "cachedTokens": 0,
+          "costUsd": "0.000064",
+          "costSource": "usage",
+          "estimatedCostUsd": "0.001536",
+          "assertions": [
+            {
+              "id": "terminal",
+              "passed": true,
+              "detail": "Complete stop reason required"
+            },
+            {
+              "id": "text",
+              "passed": true,
+              "detail": "Nonempty visible assistant text"
+            },
+            {
+              "id": "literal_diagnostic",
+              "passed": true,
+              "detail": "Diagnostic only; excluded from compatibility verdict"
+            }
+          ]
+        },
+        {
+          "schemaVersion": 1,
+          "attemptId": "1:stream.basic:0",
+          "target": {
+            "modelId": "example/launch-model",
+            "providerTag": "example-provider",
+            "mode": "pinned"
+          },
+          "checkId": "stream.basic",
+          "phase": "compatibility",
+          "sampleIndex": null,
+          "status": "PASS",
+          "reasonCode": null,
+          "message": null,
+          "startedAt": "2026-12-14T01:57:04.953Z",
+          "completedAt": "2026-12-14T01:57:04.953Z",
+          "dispatched": true,
+          "httpStatus": 200,
+          "generationId": "gen-synthetic-2",
+          "actualModel": "example/launch-model",
+          "actualProvider": "Example Provider",
+          "attribution": "verified",
+          "finishReason": "stop",
+          "elapsedMs": 1200,
+          "ttftMs": 400,
+          "lastTextMs": 1200,
+          "promptTokens": 40,
+          "completionTokens": 12,
+          "totalTokens": 52,
+          "cachedTokens": 0,
+          "costUsd": "0.000064",
+          "costSource": "usage",
+          "estimatedCostUsd": "0.001536",
+          "assertions": [
+            {
+              "id": "terminal",
+              "passed": true,
+              "detail": "Complete stop reason required"
+            },
+            {
+              "id": "text",
+              "passed": true,
+              "detail": "Nonempty visible assistant text"
+            },
+            {
+              "id": "literal_diagnostic",
+              "passed": true,
+              "detail": "Diagnostic only; excluded from compatibility verdict"
+            }
+          ]
+        },
+        {
+          "schemaVersion": 1,
+          "attemptId": "1:tools.call:0",
+          "target": {
+            "modelId": "example/launch-model",
+            "providerTag": "example-provider",
+            "mode": "pinned"
+          },
+          "checkId": "tools.call",
+          "phase": "compatibility",
+          "sampleIndex": null,
+          "status": "PASS",
+          "reasonCode": null,
+          "message": null,
+          "startedAt": "2026-12-14T01:57:04.954Z",
+          "completedAt": "2026-12-14T01:57:04.954Z",
+          "dispatched": true,
+          "httpStatus": 200,
+          "generationId": "gen-synthetic-3",
+          "actualModel": "example/launch-model",
+          "actualProvider": "Example Provider",
+          "attribution": "verified",
+          "finishReason": "tool_calls",
+          "elapsedMs": 220,
+          "ttftMs": null,
+          "lastTextMs": null,
+          "promptTokens": 40,
+          "completionTokens": 12,
+          "totalTokens": 52,
+          "cachedTokens": 0,
+          "costUsd": "0.000064",
+          "costSource": "usage",
+          "estimatedCostUsd": "0.001536",
+          "assertions": [
+            {
+              "id": "tool_contract",
+              "passed": true,
+              "detail": "Exact function, city, call ID and terminal reason"
+            }
+          ]
+        },
+        {
+          "schemaVersion": 1,
+          "attemptId": "1:tools.roundtrip:0",
+          "target": {
+            "modelId": "example/launch-model",
+            "providerTag": "example-provider",
+            "mode": "pinned"
+          },
+          "checkId": "tools.roundtrip",
+          "phase": "compatibility",
+          "sampleIndex": null,
+          "status": "PASS",
+          "reasonCode": null,
+          "message": null,
+          "startedAt": "2026-12-14T01:57:04.954Z",
+          "completedAt": "2026-12-14T01:57:04.954Z",
+          "dispatched": true,
+          "httpStatus": 200,
+          "generationId": "gen-synthetic-4",
+          "actualModel": "example/launch-model",
+          "actualProvider": "Example Provider",
+          "attribution": "verified",
+          "finishReason": "stop",
+          "elapsedMs": 220,
+          "ttftMs": null,
+          "lastTextMs": null,
+          "promptTokens": 40,
+          "completionTokens": 12,
+          "totalTokens": 52,
+          "cachedTokens": 0,
+          "costUsd": "0.000064",
+          "costSource": "usage",
+          "estimatedCostUsd": "0.001536",
+          "assertions": [
+            {
+              "id": "terminal",
+              "passed": true,
+              "detail": "Complete stop reason required"
+            },
+            {
+              "id": "text",
+              "passed": true,
+              "detail": "Nonempty visible assistant text"
+            },
+            {
+              "id": "tool_roundtrip",
+              "passed": true,
+              "detail": "Local tool result linked to original call ID"
+            }
+          ]
+        },
+        {
+          "schemaVersion": 1,
+          "attemptId": "1:structured.schema:0",
+          "target": {
+            "modelId": "example/launch-model",
+            "providerTag": "example-provider",
+            "mode": "pinned"
+          },
+          "checkId": "structured.schema",
+          "phase": "compatibility",
+          "sampleIndex": null,
+          "status": "PASS",
+          "reasonCode": null,
+          "message": null,
+          "startedAt": "2026-12-14T01:57:04.955Z",
+          "completedAt": "2026-12-14T01:57:04.955Z",
+          "dispatched": true,
+          "httpStatus": 200,
+          "generationId": "gen-synthetic-5",
+          "actualModel": "example/launch-model",
+          "actualProvider": "Example Provider",
+          "attribution": "verified",
+          "finishReason": "stop",
+          "elapsedMs": 220,
+          "ttftMs": null,
+          "lastTextMs": null,
+          "promptTokens": 40,
+          "completionTokens": 12,
+          "totalTokens": 52,
+          "cachedTokens": 0,
+          "costUsd": "0.000064",
+          "costSource": "usage",
+          "estimatedCostUsd": "0.001536",
+          "assertions": [
+            {
+              "id": "terminal",
+              "passed": true,
+              "detail": "Complete stop reason required"
+            },
+            {
+              "id": "text",
+              "passed": true,
+              "detail": "Nonempty visible assistant text"
+            },
+            {
+              "id": "schema",
+              "passed": true,
+              "detail": "Strict JSON, required fields and types; no extra keys"
+            },
+            {
+              "id": "count",
+              "passed": true,
+              "detail": "Expected count 3"
+            }
+          ]
+        },
+        {
+          "schemaVersion": 1,
+          "attemptId": "1:quality.q01:0",
+          "target": {
+            "modelId": "example/launch-model",
+            "providerTag": "example-provider",
+            "mode": "pinned"
+          },
+          "checkId": "quality.q01",
+          "phase": "quality",
+          "sampleIndex": null,
+          "status": "PASS",
+          "reasonCode": null,
+          "message": null,
+          "startedAt": "2026-12-14T01:57:04.955Z",
+          "completedAt": "2026-12-14T01:57:04.955Z",
+          "dispatched": true,
+          "httpStatus": 200,
+          "generationId": "gen-synthetic-6",
+          "actualModel": "example/launch-model",
+          "actualProvider": "Example Provider",
+          "attribution": "verified",
+          "finishReason": "stop",
+          "elapsedMs": 220,
+          "ttftMs": null,
+          "lastTextMs": null,
+          "promptTokens": 40,
+          "completionTokens": 12,
+          "totalTokens": 52,
+          "cachedTokens": 0,
+          "costUsd": "0.000064",
+          "costSource": "usage",
+          "estimatedCostUsd": "0.001152",
+          "assertions": [
+            {
+              "id": "terminal",
+              "passed": true,
+              "detail": "Complete stop reason required"
+            },
+            {
+              "id": "text",
+              "passed": true,
+              "detail": "Nonempty visible assistant text"
+            },
+            {
+              "id": "quality",
+              "passed": true,
+              "detail": "Expected hash 839c89cc4bbd310072d0bc23d57b8a2c82b997dbc19dacf5a5330e45684fcd8f; output hash 839c89cc4bbd310072d0bc23d57b8a2c82b997dbc19dacf5a5330e45684fcd8f"
+            }
+          ]
+        },
+        {
+          "schemaVersion": 1,
+          "attemptId": "1:quality.q02:0",
+          "target": {
+            "modelId": "example/launch-model",
+            "providerTag": "example-provider",
+            "mode": "pinned"
+          },
+          "checkId": "quality.q02",
+          "phase": "quality",
+          "sampleIndex": null,
+          "status": "PASS",
+          "reasonCode": null,
+          "message": null,
+          "startedAt": "2026-12-14T01:57:04.956Z",
+          "completedAt": "2026-12-14T01:57:04.956Z",
+          "dispatched": true,
+          "httpStatus": 200,
+          "generationId": "gen-synthetic-7",
+          "actualModel": "example/launch-model",
+          "actualProvider": "Example Provider",
+          "attribution": "verified",
+          "finishReason": "stop",
+          "elapsedMs": 220,
+          "ttftMs": null,
+          "lastTextMs": null,
+          "promptTokens": 40,
+          "completionTokens": 12,
+          "totalTokens": 52,
+          "cachedTokens": 0,
+          "costUsd": "0.000064",
+          "costSource": "usage",
+          "estimatedCostUsd": "0.001152",
+          "assertions": [
+            {
+              "id": "terminal",
+              "passed": true,
+              "detail": "Complete stop reason required"
+            },
+            {
+              "id": "text",
+              "passed": true,
+              "detail": "Nonempty visible assistant text"
+            },
+            {
+              "id": "quality",
+              "passed": true,
+              "detail": "Expected hash 06024be3089840dc57375f951f67e195b31c37b7e819c63a15dcba31e894aa50; output hash 06024be3089840dc57375f951f67e195b31c37b7e819c63a15dcba31e894aa50"
+            }
+          ]
+        },
+        {
+          "schemaVersion": 1,
+          "attemptId": "1:quality.q03:0",
+          "target": {
+            "modelId": "example/launch-model",
+            "providerTag": "example-provider",
+            "mode": "pinned"
+          },
+          "checkId": "quality.q03",
+          "phase": "quality",
+          "sampleIndex": null,
+          "status": "PASS",
+          "reasonCode": null,
+          "message": null,
+          "startedAt": "2026-12-14T01:57:04.956Z",
+          "completedAt": "2026-12-14T01:57:04.956Z",
+          "dispatched": true,
+          "httpStatus": 200,
+          "generationId": "gen-synthetic-8",
+          "actualModel": "example/launch-model",
+          "actualProvider": "Example Provider",
+          "attribution": "verified",
+          "finishReason": "stop",
+          "elapsedMs": 220,
+          "ttftMs": null,
+          "lastTextMs": null,
+          "promptTokens": 40,
+          "completionTokens": 12,
+          "totalTokens": 52,
+          "cachedTokens": 0,
+          "costUsd": "0.000064",
+          "costSource": "usage",
+          "estimatedCostUsd": "0.001152",
+          "assertions": [
+            {
+              "id": "terminal",
+              "passed": true,
+              "detail": "Complete stop reason required"
+            },
+            {
+              "id": "text",
+              "passed": true,
+              "detail": "Nonempty visible assistant text"
+            },
+            {
+              "id": "quality",
+              "passed": true,
+              "detail": "Expected hash a4aab3f1f08004e907d2357fafe74cab56359bcb32e23f52e7eb1d3a9c0a2ad3; output hash a4aab3f1f08004e907d2357fafe74cab56359bcb32e23f52e7eb1d3a9c0a2ad3"
+            }
+          ]
+        },
+        {
+          "schemaVersion": 1,
+          "attemptId": "1:quality.q04:0",
+          "target": {
+            "modelId": "example/launch-model",
+            "providerTag": "example-provider",
+            "mode": "pinned"
+          },
+          "checkId": "quality.q04",
+          "phase": "quality",
+          "sampleIndex": null,
+          "status": "PASS",
+          "reasonCode": null,
+          "message": null,
+          "startedAt": "2026-12-14T01:57:04.957Z",
+          "completedAt": "2026-12-14T01:57:04.957Z",
+          "dispatched": true,
+          "httpStatus": 200,
+          "generationId": "gen-synthetic-9",
+          "actualModel": "example/launch-model",
+          "actualProvider": "Example Provider",
+          "attribution": "verified",
+          "finishReason": "stop",
+          "elapsedMs": 220,
+          "ttftMs": null,
+          "lastTextMs": null,
+          "promptTokens": 40,
+          "completionTokens": 12,
+          "totalTokens": 52,
+          "cachedTokens": 0,
+          "costUsd": "0.000064",
+          "costSource": "usage",
+          "estimatedCostUsd": "0.001152",
+          "assertions": [
+            {
+              "id": "terminal",
+              "passed": true,
+              "detail": "Complete stop reason required"
+            },
+            {
+              "id": "text",
+              "passed": true,
+              "detail": "Nonempty visible assistant text"
+            },
+            {
+              "id": "quality",
+              "passed": true,
+              "detail": "Expected hash 536549599ec6c3b859cd3970025779a13d061783c73e663fea7f963e98379aa8; output hash 536549599ec6c3b859cd3970025779a13d061783c73e663fea7f963e98379aa8"
+            }
+          ]
+        },
+        {
+          "schemaVersion": 1,
+          "attemptId": "1:quality.q05:0",
+          "target": {
+            "modelId": "example/launch-model",
+            "providerTag": "example-provider",
+            "mode": "pinned"
+          },
+          "checkId": "quality.q05",
+          "phase": "quality",
+          "sampleIndex": null,
+          "status": "PASS",
+          "reasonCode": null,
+          "message": null,
+          "startedAt": "2026-12-14T01:57:04.957Z",
+          "completedAt": "2026-12-14T01:57:04.958Z",
+          "dispatched": true,
+          "httpStatus": 200,
+          "generationId": "gen-synthetic-10",
+          "actualModel": "example/launch-model",
+          "actualProvider": "Example Provider",
+          "attribution": "verified",
+          "finishReason": "stop",
+          "elapsedMs": 220,
+          "ttftMs": null,
+          "lastTextMs": null,
+          "promptTokens": 40,
+          "completionTokens": 12,
+          "totalTokens": 52,
+          "cachedTokens": 0,
+          "costUsd": "0.000064",
+          "costSource": "usage",
+          "estimatedCostUsd": "0.001152",
+          "assertions": [
+            {
+              "id": "terminal",
+              "passed": true,
+              "detail": "Complete stop reason required"
+            },
+            {
+              "id": "text",
+              "passed": true,
+              "detail": "Nonempty visible assistant text"
+            },
+            {
+              "id": "quality",
+              "passed": true,
+              "detail": "Expected hash 5cf415eb76e525eb79c07f266f924fbe635761f8a3f8db94268a0600d034dd9f; output hash 5cf415eb76e525eb79c07f266f924fbe635761f8a3f8db94268a0600d034dd9f"
+            }
+          ]
+        },
+        {
+          "schemaVersion": 1,
+          "attemptId": "1:quality.q06:0",
+          "target": {
+            "modelId": "example/launch-model",
+            "providerTag": "example-provider",
+            "mode": "pinned"
+          },
+          "checkId": "quality.q06",
+          "phase": "quality",
+          "sampleIndex": null,
+          "status": "PASS",
+          "reasonCode": null,
+          "message": null,
+          "startedAt": "2026-12-14T01:57:04.958Z",
+          "completedAt": "2026-12-14T01:57:04.958Z",
+          "dispatched": true,
+          "httpStatus": 200,
+          "generationId": "gen-synthetic-11",
+          "actualModel": "example/launch-model",
+          "actualProvider": "Example Provider",
+          "attribution": "verified",
+          "finishReason": "stop",
+          "elapsedMs": 220,
+          "ttftMs": null,
+          "lastTextMs": null,
+          "promptTokens": 40,
+          "completionTokens": 12,
+          "totalTokens": 52,
+          "cachedTokens": 0,
+          "costUsd": "0.000064",
+          "costSource": "usage",
+          "estimatedCostUsd": "0.001152",
+          "assertions": [
+            {
+              "id": "terminal",
+              "passed": true,
+              "detail": "Complete stop reason required"
+            },
+            {
+              "id": "text",
+              "passed": true,
+              "detail": "Nonempty visible assistant text"
+            },
+            {
+              "id": "quality",
+              "passed": true,
+              "detail": "Expected hash 3d50e8dfbd6e9d98d503dbdd371f0896b67b6f98884de6b1bbc711bff2508994; output hash 3d50e8dfbd6e9d98d503dbdd371f0896b67b6f98884de6b1bbc711bff2508994"
+            }
+          ]
+        },
+        {
+          "schemaVersion": 1,
+          "attemptId": "1:quality.q07:0",
+          "target": {
+            "modelId": "example/launch-model",
+            "providerTag": "example-provider",
+            "mode": "pinned"
+          },
+          "checkId": "quality.q07",
+          "phase": "quality",
+          "sampleIndex": null,
+          "status": "PASS",
+          "reasonCode": null,
+          "message": null,
+          "startedAt": "2026-12-14T01:57:04.958Z",
+          "completedAt": "2026-12-14T01:57:04.958Z",
+          "dispatched": true,
+          "httpStatus": 200,
+          "generationId": "gen-synthetic-12",
+          "actualModel": "example/launch-model",
+          "actualProvider": "Example Provider",
+          "attribution": "verified",
+          "finishReason": "stop",
+          "elapsedMs": 220,
+          "ttftMs": null,
+          "lastTextMs": null,
+          "promptTokens": 40,
+          "completionTokens": 12,
+          "totalTokens": 52,
+          "cachedTokens": 0,
+          "costUsd": "0.000064",
+          "costSource": "usage",
+          "estimatedCostUsd": "0.001152",
+          "assertions": [
+            {
+              "id": "terminal",
+              "passed": true,
+              "detail": "Complete stop reason required"
+            },
+            {
+              "id": "text",
+              "passed": true,
+              "detail": "Nonempty visible assistant text"
+            },
+            {
+              "id": "quality",
+              "passed": true,
+              "detail": "Expected hash e76e08428ac531d0016cbd972afe0a66847103e8354e392d2067975465fec49d; output hash 76ce5a5834afd6894c420f64b5eee3ec1b8054a6e442ec10d73decb2812d5c0e"
+            }
+          ]
+        },
+        {
+          "schemaVersion": 1,
+          "attemptId": "1:quality.q08:0",
+          "target": {
+            "modelId": "example/launch-model",
+            "providerTag": "example-provider",
+            "mode": "pinned"
+          },
+          "checkId": "quality.q08",
+          "phase": "quality",
+          "sampleIndex": null,
+          "status": "PASS",
+          "reasonCode": null,
+          "message": null,
+          "startedAt": "2026-12-14T01:57:04.959Z",
+          "completedAt": "2026-12-14T01:57:04.959Z",
+          "dispatched": true,
+          "httpStatus": 200,
+          "generationId": "gen-synthetic-13",
+          "actualModel": "example/launch-model",
+          "actualProvider": "Example Provider",
+          "attribution": "verified",
+          "finishReason": "stop",
+          "elapsedMs": 220,
+          "ttftMs": null,
+          "lastTextMs": null,
+          "promptTokens": 40,
+          "completionTokens": 12,
+          "totalTokens": 52,
+          "cachedTokens": 0,
+          "costUsd": "0.000064",
+          "costSource": "usage",
+          "estimatedCostUsd": "0.001152",
+          "assertions": [
+            {
+              "id": "terminal",
+              "passed": true,
+              "detail": "Complete stop reason required"
+            },
+            {
+              "id": "text",
+              "passed": true,
+              "detail": "Nonempty visible assistant text"
+            },
+            {
+              "id": "quality",
+              "passed": true,
+              "detail": "Expected hash 32941525a19f0e1816296a254da6fa9d8040f0c4913baee6d996c7c53e565169; output hash 32941525a19f0e1816296a254da6fa9d8040f0c4913baee6d996c7c53e565169"
+            }
+          ]
+        },
+        {
+          "schemaVersion": 1,
+          "attemptId": "1:performance.warmup:0",
+          "target": {
+            "modelId": "example/launch-model",
+            "providerTag": "example-provider",
+            "mode": "pinned"
+          },
+          "checkId": "performance.warmup",
+          "phase": "warmup",
+          "sampleIndex": 0,
+          "status": "PASS",
+          "reasonCode": null,
+          "message": null,
+          "startedAt": "2026-12-14T01:57:04.959Z",
+          "completedAt": "2026-12-14T01:57:04.959Z",
+          "dispatched": true,
+          "httpStatus": 200,
+          "generationId": "gen-synthetic-14",
+          "actualModel": "example/launch-model",
+          "actualProvider": "Example Provider",
+          "attribution": "verified",
+          "finishReason": "stop",
+          "elapsedMs": 17000,
+          "ttftMs": 4000,
+          "lastTextMs": 17000,
+          "promptTokens": 40,
+          "completionTokens": 120,
+          "totalTokens": 160,
+          "cachedTokens": 0,
+          "costUsd": "0.00028",
+          "costSource": "usage",
+          "estimatedCostUsd": "0.001536",
+          "assertions": [
+            {
+              "id": "terminal",
+              "passed": true,
+              "detail": "Complete stop reason required"
+            },
+            {
+              "id": "text",
+              "passed": true,
+              "detail": "Nonempty visible assistant text"
+            }
+          ]
+        },
+        {
+          "schemaVersion": 1,
+          "attemptId": "1:performance.sample:0",
+          "target": {
+            "modelId": "example/launch-model",
+            "providerTag": "example-provider",
+            "mode": "pinned"
+          },
+          "checkId": "performance.sample",
+          "phase": "performance",
+          "sampleIndex": 0,
+          "status": "PASS",
+          "reasonCode": null,
+          "message": null,
+          "startedAt": "2026-12-14T01:57:04.959Z",
+          "completedAt": "2026-12-14T01:57:04.960Z",
+          "dispatched": true,
+          "httpStatus": 200,
+          "generationId": "gen-synthetic-15",
+          "actualModel": "example/launch-model",
+          "actualProvider": "Example Provider",
+          "attribution": "verified",
+          "finishReason": "stop",
+          "elapsedMs": 17000,
+          "ttftMs": 4000,
+          "lastTextMs": 17000,
+          "promptTokens": 40,
+          "completionTokens": 120,
+          "totalTokens": 160,
+          "cachedTokens": 0,
+          "costUsd": "0.00028",
+          "costSource": "usage",
+          "estimatedCostUsd": "0.001536",
+          "assertions": [
+            {
+              "id": "terminal",
+              "passed": true,
+              "detail": "Complete stop reason required"
+            },
+            {
+              "id": "text",
+              "passed": true,
+              "detail": "Nonempty visible assistant text"
+            }
+          ]
+        },
+        {
+          "schemaVersion": 1,
+          "attemptId": "1:performance.sample:1",
+          "target": {
+            "modelId": "example/launch-model",
+            "providerTag": "example-provider",
+            "mode": "pinned"
+          },
+          "checkId": "performance.sample",
+          "phase": "performance",
+          "sampleIndex": 1,
+          "status": "PASS",
+          "reasonCode": null,
+          "message": null,
+          "startedAt": "2026-12-14T01:57:04.960Z",
+          "completedAt": "2026-12-14T01:57:04.960Z",
+          "dispatched": true,
+          "httpStatus": 200,
+          "generationId": "gen-synthetic-16",
+          "actualModel": "example/launch-model",
+          "actualProvider": "Example Provider",
+          "attribution": "verified",
+          "finishReason": "stop",
+          "elapsedMs": 17000,
+          "ttftMs": 4000,
+          "lastTextMs": 17000,
+          "promptTokens": 40,
+          "completionTokens": 120,
+          "totalTokens": 160,
+          "cachedTokens": 0,
+          "costUsd": "0.00028",
+          "costSource": "usage",
+          "estimatedCostUsd": "0.001536",
+          "assertions": [
+            {
+              "id": "terminal",
+              "passed": true,
+              "detail": "Complete stop reason required"
+            },
+            {
+              "id": "text",
+              "passed": true,
+              "detail": "Nonempty visible assistant text"
+            }
+          ]
+        },
+        {
+          "schemaVersion": 1,
+          "attemptId": "1:performance.sample:2",
+          "target": {
+            "modelId": "example/launch-model",
+            "providerTag": "example-provider",
+            "mode": "pinned"
+          },
+          "checkId": "performance.sample",
+          "phase": "performance",
+          "sampleIndex": 2,
+          "status": "PASS",
+          "reasonCode": null,
+          "message": null,
+          "startedAt": "2026-12-14T01:57:04.960Z",
+          "completedAt": "2026-12-14T01:57:04.960Z",
+          "dispatched": true,
+          "httpStatus": 200,
+          "generationId": "gen-synthetic-17",
+          "actualModel": "example/launch-model",
+          "actualProvider": "Example Provider",
+          "attribution": "verified",
+          "finishReason": "stop",
+          "elapsedMs": 17000,
+          "ttftMs": 4000,
+          "lastTextMs": 17000,
+          "promptTokens": 40,
+          "completionTokens": 120,
+          "totalTokens": 160,
+          "cachedTokens": 0,
+          "costUsd": "0.00028",
+          "costSource": "usage",
+          "estimatedCostUsd": "0.001536",
+          "assertions": [
+            {
+              "id": "terminal",
+              "passed": true,
+              "detail": "Complete stop reason required"
+            },
+            {
+              "id": "text",
+              "passed": true,
+              "detail": "Nonempty visible assistant text"
+            }
+          ]
+        },
+        {
+          "schemaVersion": 1,
+          "attemptId": "1:performance.sample:3",
+          "target": {
+            "modelId": "example/launch-model",
+            "providerTag": "example-provider",
+            "mode": "pinned"
+          },
+          "checkId": "performance.sample",
+          "phase": "performance",
+          "sampleIndex": 3,
+          "status": "PASS",
+          "reasonCode": null,
+          "message": null,
+          "startedAt": "2026-12-14T01:57:04.961Z",
+          "completedAt": "2026-12-14T01:57:04.961Z",
+          "dispatched": true,
+          "httpStatus": 200,
+          "generationId": "gen-synthetic-18",
+          "actualModel": "example/launch-model",
+          "actualProvider": "Example Provider",
+          "attribution": "verified",
+          "finishReason": "stop",
+          "elapsedMs": 17000,
+          "ttftMs": 4000,
+          "lastTextMs": 17000,
+          "promptTokens": 40,
+          "completionTokens": 120,
+          "totalTokens": 160,
+          "cachedTokens": 0,
+          "costUsd": "0.00028",
+          "costSource": "usage",
+          "estimatedCostUsd": "0.001536",
+          "assertions": [
+            {
+              "id": "terminal",
+              "passed": true,
+              "detail": "Complete stop reason required"
+            },
+            {
+              "id": "text",
+              "passed": true,
+              "detail": "Nonempty visible assistant text"
+            }
+          ]
+        },
+        {
+          "schemaVersion": 1,
+          "attemptId": "1:performance.sample:4",
+          "target": {
+            "modelId": "example/launch-model",
+            "providerTag": "example-provider",
+            "mode": "pinned"
+          },
+          "checkId": "performance.sample",
+          "phase": "performance",
+          "sampleIndex": 4,
+          "status": "PASS",
+          "reasonCode": null,
+          "message": null,
+          "startedAt": "2026-12-14T01:57:04.961Z",
+          "completedAt": "2026-12-14T01:57:04.961Z",
+          "dispatched": true,
+          "httpStatus": 200,
+          "generationId": "gen-synthetic-19",
+          "actualModel": "example/launch-model",
+          "actualProvider": "Example Provider",
+          "attribution": "verified",
+          "finishReason": "stop",
+          "elapsedMs": 17000,
+          "ttftMs": 4000,
+          "lastTextMs": 17000,
+          "promptTokens": 40,
+          "completionTokens": 120,
+          "totalTokens": 160,
+          "cachedTokens": 0,
+          "costUsd": "0.00028",
+          "costSource": "usage",
+          "estimatedCostUsd": "0.001536",
+          "assertions": [
+            {
+              "id": "terminal",
+              "passed": true,
+              "detail": "Complete stop reason required"
+            },
+            {
+              "id": "text",
+              "passed": true,
+              "detail": "Nonempty visible assistant text"
+            }
+          ]
+        },
+        {
+          "schemaVersion": 1,
+          "attemptId": "1:performance.sample:5",
+          "target": {
+            "modelId": "example/launch-model",
+            "providerTag": "example-provider",
+            "mode": "pinned"
+          },
+          "checkId": "performance.sample",
+          "phase": "performance",
+          "sampleIndex": 5,
+          "status": "PASS",
+          "reasonCode": null,
+          "message": null,
+          "startedAt": "2026-12-14T01:57:04.961Z",
+          "completedAt": "2026-12-14T01:57:04.962Z",
+          "dispatched": true,
+          "httpStatus": 200,
+          "generationId": "gen-synthetic-20",
+          "actualModel": "example/launch-model",
+          "actualProvider": "Example Provider",
+          "attribution": "verified",
+          "finishReason": "stop",
+          "elapsedMs": 17000,
+          "ttftMs": 4000,
+          "lastTextMs": 17000,
+          "promptTokens": 40,
+          "completionTokens": 120,
+          "totalTokens": 160,
+          "cachedTokens": 0,
+          "costUsd": "0.00028",
+          "costSource": "usage",
+          "estimatedCostUsd": "0.001536",
+          "assertions": [
+            {
+              "id": "terminal",
+              "passed": true,
+              "detail": "Complete stop reason required"
+            },
+            {
+              "id": "text",
+              "passed": true,
+              "detail": "Nonempty visible assistant text"
+            }
+          ]
+        },
+        {
+          "schemaVersion": 1,
+          "attemptId": "1:performance.sample:6",
+          "target": {
+            "modelId": "example/launch-model",
+            "providerTag": "example-provider",
+            "mode": "pinned"
+          },
+          "checkId": "performance.sample",
+          "phase": "performance",
+          "sampleIndex": 6,
+          "status": "PASS",
+          "reasonCode": null,
+          "message": null,
+          "startedAt": "2026-12-14T01:57:04.962Z",
+          "completedAt": "2026-12-14T01:57:04.962Z",
+          "dispatched": true,
+          "httpStatus": 200,
+          "generationId": "gen-synthetic-21",
+          "actualModel": "example/launch-model",
+          "actualProvider": "Example Provider",
+          "attribution": "verified",
+          "finishReason": "stop",
+          "elapsedMs": 17000,
+          "ttftMs": 4000,
+          "lastTextMs": 17000,
+          "promptTokens": 40,
+          "completionTokens": 120,
+          "totalTokens": 160,
+          "cachedTokens": 0,
+          "costUsd": "0.00028",
+          "costSource": "usage",
+          "estimatedCostUsd": "0.001536",
+          "assertions": [
+            {
+              "id": "terminal",
+              "passed": true,
+              "detail": "Complete stop reason required"
+            },
+            {
+              "id": "text",
+              "passed": true,
+              "detail": "Nonempty visible assistant text"
+            }
+          ]
+        },
+        {
+          "schemaVersion": 1,
+          "attemptId": "1:performance.sample:7",
+          "target": {
+            "modelId": "example/launch-model",
+            "providerTag": "example-provider",
+            "mode": "pinned"
+          },
+          "checkId": "performance.sample",
+          "phase": "performance",
+          "sampleIndex": 7,
+          "status": "PASS",
+          "reasonCode": null,
+          "message": null,
+          "startedAt": "2026-12-14T01:57:04.962Z",
+          "completedAt": "2026-12-14T01:57:04.962Z",
+          "dispatched": true,
+          "httpStatus": 200,
+          "generationId": "gen-synthetic-22",
+          "actualModel": "example/launch-model",
+          "actualProvider": "Example Provider",
+          "attribution": "verified",
+          "finishReason": "stop",
+          "elapsedMs": 17000,
+          "ttftMs": 4000,
+          "lastTextMs": 17000,
+          "promptTokens": 40,
+          "completionTokens": 120,
+          "totalTokens": 160,
+          "cachedTokens": 0,
+          "costUsd": "0.00028",
+          "costSource": "usage",
+          "estimatedCostUsd": "0.001536",
+          "assertions": [
+            {
+              "id": "terminal",
+              "passed": true,
+              "detail": "Complete stop reason required"
+            },
+            {
+              "id": "text",
+              "passed": true,
+              "detail": "Nonempty visible assistant text"
+            }
+          ]
+        },
+        {
+          "schemaVersion": 1,
+          "attemptId": "1:performance.sample:8",
+          "target": {
+            "modelId": "example/launch-model",
+            "providerTag": "example-provider",
+            "mode": "pinned"
+          },
+          "checkId": "performance.sample",
+          "phase": "performance",
+          "sampleIndex": 8,
+          "status": "PASS",
+          "reasonCode": null,
+          "message": null,
+          "startedAt": "2026-12-14T01:57:04.963Z",
+          "completedAt": "2026-12-14T01:57:04.963Z",
+          "dispatched": true,
+          "httpStatus": 200,
+          "generationId": "gen-synthetic-23",
+          "actualModel": "example/launch-model",
+          "actualProvider": "Example Provider",
+          "attribution": "verified",
+          "finishReason": "stop",
+          "elapsedMs": 17000,
+          "ttftMs": 4000,
+          "lastTextMs": 17000,
+          "promptTokens": 40,
+          "completionTokens": 120,
+          "totalTokens": 160,
+          "cachedTokens": 0,
+          "costUsd": "0.00028",
+          "costSource": "usage",
+          "estimatedCostUsd": "0.001536",
+          "assertions": [
+            {
+              "id": "terminal",
+              "passed": true,
+              "detail": "Complete stop reason required"
+            },
+            {
+              "id": "text",
+              "passed": true,
+              "detail": "Nonempty visible assistant text"
+            }
+          ]
+        },
+        {
+          "schemaVersion": 1,
+          "attemptId": "1:performance.sample:9",
+          "target": {
+            "modelId": "example/launch-model",
+            "providerTag": "example-provider",
+            "mode": "pinned"
+          },
+          "checkId": "performance.sample",
+          "phase": "performance",
+          "sampleIndex": 9,
+          "status": "PASS",
+          "reasonCode": null,
+          "message": null,
+          "startedAt": "2026-12-14T01:57:04.963Z",
+          "completedAt": "2026-12-14T01:57:04.964Z",
+          "dispatched": true,
+          "httpStatus": 200,
+          "generationId": "gen-synthetic-24",
+          "actualModel": "example/launch-model",
+          "actualProvider": "Example Provider",
+          "attribution": "verified",
+          "finishReason": "stop",
+          "elapsedMs": 17000,
+          "ttftMs": 4000,
+          "lastTextMs": 17000,
+          "promptTokens": 40,
+          "completionTokens": 120,
+          "totalTokens": 160,
+          "cachedTokens": 0,
+          "costUsd": "0.00028",
+          "costSource": "usage",
+          "estimatedCostUsd": "0.001536",
+          "assertions": [
+            {
+              "id": "terminal",
+              "passed": true,
+              "detail": "Complete stop reason required"
+            },
+            {
+              "id": "text",
+              "passed": true,
+              "detail": "Nonempty visible assistant text"
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "PASS": 25
+      },
+      "requests": 24,
+      "quality": {
+        "planned": 8,
+        "passed": 8,
+        "completedValid": 8,
+        "rate": 1,
+        "completedAccuracy": 1
+      },
+      "performance": {
+        "planned": 10,
+        "executed": 10,
+        "passed": 10,
+        "successRate": 1,
+        "coverage": 1,
+        "counts": {
+          "PASS": 10
+        },
+        "latency": {
+          "n": 10,
+          "min": 17000,
+          "max": 17000,
+          "mean": 17000,
+          "p50": 17000,
+          "p95": 17000
+        },
+        "ttft": {
+          "n": 10,
+          "min": 4000,
+          "max": 4000,
+          "mean": 4000,
+          "p50": 4000,
+          "p95": 4000
+        },
+        "throughput": {
+          "n": 10,
+          "min": 7.0588235294117645,
+          "max": 7.0588235294117645,
+          "mean": 7.058823529411766,
+          "p50": 7.0588235294117645,
+          "p95": 7.0588235294117645
+        },
+        "completionTokens": {
+          "n": 10,
+          "min": 120,
+          "max": 120,
+          "mean": 120,
+          "p50": 120,
+          "p95": 120
+        },
+        "cachedTokens": {
+          "n": 10,
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0
+        }
+      },
+      "cost": {
+        "knownUsd": "0.003912",
+        "unknownCount": 0,
+        "reservedUnknownUsd": "0",
+        "meanPerformanceUsd": "0.00028",
+        "perSuccessfulPerformanceUsd": "0.00028"
+      },
+      "observedProviders": {
+        "Example Provider": 24
+      },
+      "finishReasons": {
+        "stop": 23,
+        "tool_calls": 1
+      },
+      "errors": {}
+    }
+  ]
+}

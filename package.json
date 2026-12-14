@@ -1,0 +1,31 @@
+{
+  "name": "model-launch-validator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Independent public-API launch-readiness proxy",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "bin": {
+    "mlv": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "npm run build --silent && node dist/cli.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build --silent && node --test tests/*.test.mjs",
+    "test:coverage": "npm run build --silent && node --experimental-test-coverage --test-coverage-include='dist/**/*.js' --test-coverage-lines=80 --test-coverage-branches=75 --test tests/*.test.mjs",
+    "demo": "npm run build --silent && node dist/cli.js demo --out examples/demo",
+    "lint": "tsc -p tsconfig.json --noEmit --noUnusedLocals --noUnusedParameters --noFallthroughCasesInSwitch --noImplicitReturns",
+    "format:check": "node scripts/style.mjs",
+    "format": "node scripts/style.mjs --write"
+  },
+  "dependencies": {
+    "commander": "13.1.0"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3",
+    "@types/node": "24.0.4"
+  }
+}
