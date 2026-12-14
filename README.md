@@ -205,7 +205,3 @@ Native tests intercept all fetch calls; even CLI live-path tests use synthetic f
 - `src/storage/`, `src/demo/` — versioned local artifacts and deterministic synthetic transport
 - `tests/` — unit, integration and CLI tests; `examples/demo/` — generated evidence
 - `docs/` — [architecture](docs/architecture.md), [methodology](docs/methodology.md), [limitations](docs/limitations.md), [API contract review](docs/api-contracts.md), [verification](docs/verification.md)
-
-## Presenting the project
-
-Lead with the synthetic comparison and explain how the same pipeline handles a known good run and deliberate latency regression. Show the request envelope, raw JSONL, comparison policy, manual launch gates and CI configuration. Do not describe synthetic timings as actual performance. Use the live evaluation above to illustrate the distinction between structured-output capability and prompt-based format reliability. For further experiments, use one affordable supported text model, one provider, a dedicated low-limit key and a reviewed plan. Publish only sanitized evidence and identify sample sizes, dates, and limitations. Do not imply actual provider onboarding or official OpenRouter approval.
