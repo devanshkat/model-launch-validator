@@ -1,13 +1,31 @@
 import { md } from '../storage/redact.js';
 import type { RunData } from '../storage/run-store.js';
 import type { Summary } from './aggregate.js';
-const manual = ['Provider contact and approval', 'Contract, privacy and data retention', 'Production quotas and capacity', 'Billing and invoicing', 'Rollout approval and date', 'Production monitoring and rollback ownership', 'Versioning, migration and deprecation communication', 'Announcement review'];
+const manual = [
+    'Provider contact and approval',
+    'Contract, privacy and data retention',
+    'Production quotas and capacity',
+    'Billing and invoicing',
+    'Rollout approval and date',
+    'Production monitoring and rollback ownership',
+    'Versioning, migration and deprecation communication',
+    'Announcement review'
+];
 export function releaseArtifacts(r: RunData, s: Summary) {
     const notice = s.notice ? `**${s.notice}**\n\n` : '';
     let checklist = `# Launch checklist\n\n${notice}Advisory public-API proxy: **${s.verdict}**. Owner: TBD. Date: TBD.\n\nEvidence: [report](report.md) · [attempts](attempts.jsonl) · [discovery](discovery.json)\n\n`;
     for (const t of s.targets) {
         checklist += `## ${md(t.target.providerTag ?? 'gateway')}\n\n| Automated gate | Status | Evidence |\n|---|---|---|\n`;
-        for (const [name, prefix] of [['Catalog identity and pricing', 'metadata'], ['Base chat', 'chat.'], ['Streaming', 'stream.'], ['Tools', 'tools.'], ['Structured schema', 'structured.'], ['Quality case assertions', 'quality.'], ['Performance request completion', 'performance.sample'], ['Performance warmups', 'performance.warmup']]) {
+        for (const [name, prefix] of [
+            ['Catalog identity and pricing', 'metadata'],
+            ['Base chat', 'chat.'],
+            ['Streaming', 'stream.'],
+            ['Tools', 'tools.'],
+            ['Structured schema', 'structured.'],
+            ['Quality case assertions', 'quality.'],
+            ['Performance request completion', 'performance.sample'],
+            ['Performance warmups', 'performance.warmup']
+        ]) {
             const a = t.attempts.filter(x => x.checkId.startsWith(prefix));
             const status = !a.length ? 'N/A' : a.some(x => x.status === 'FAIL' || x.status === 'ERROR') ? 'FAIL' : a.every(x => x.status === 'PASS') ? 'PASS' : a.every(x => x.reasonCode === 'not_advertised') ? 'N/A' : 'REVIEW';
             checklist += `| ${name} | ${status} | ${md(a.map(x => x.attemptId).join(', '))} |\n`;

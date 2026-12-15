@@ -11,7 +11,11 @@ export class Client {
         try {
             s.throwIfAborted();
             const r = await this.transport(BASE + path, {
-                method: body ? 'POST' : 'GET', headers: { ...(this.key ? { Authorization: `Bearer ${this.key}` } : {}), ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined, signal: s, redirect: 'error'
+                method: body ? 'POST' : 'GET',
+                headers: { ...(this.key ? { Authorization: `Bearer ${this.key}` } : {}), ...(body ? { 'Content-Type': 'application/json' } : {}) },
+                body: body ? JSON.stringify(body) : undefined,
+                signal: s,
+                redirect: 'error'
             });
             if (!r.ok) {
                 void r.body?.cancel().catch(() => { });
@@ -97,7 +101,11 @@ export class Client {
                 result.costSource = 'generation';
             }
             Object.assign(result, {
-                promptTokens, completionTokens, totalTokens, actualProvider, actualModel
+                promptTokens,
+                completionTokens,
+                totalTokens,
+                actualProvider,
+                actualModel
             });
         }
         catch {

@@ -41,7 +41,19 @@ test('SSE tool delta assembly', async () => {
     assert.equal(r.ttftMs, null);
 });
 test('SSE truncated, malformed, midstream errors and limits', async () => {
-    for (const [s, code] of [[data(frame({ content: 'hi' })), 'truncated'], [data(frame({}, 'stop')), 'truncated'], ['data: bad\n\n', 'malformed_sse'], [data(frame({ content: 'hi' })) + data({ error: { message: 'secret' } }), 'midstream_error'], [data(frame({}, 'error')), 'midstream_error'], [data({ ...frame({ content: 'x' }), id: 'one' }) + data({ ...frame({}, 'stop'), id: 'two' }) + 'data: [DONE]\n\n', 'malformed_sse'], ['data: ' + 'x'.repeat(MAX_EVENT + 1) + '\n\n', 'size_limit'], ['data: {}', 'truncated']])
+    for (const [s, code] of [
+        [data(frame({ content: 'hi' })), 'truncated'],
+        [data(frame({}, 'stop')), 'truncated'],
+        ['data: bad\n\n', 'malformed_sse'],
+        [data(frame({ content: 'hi' })) + data({ error: { message: 'secret' } }), 'midstream_error'],
+        [data(frame({}, 'error')), 'midstream_error'],
+        [
+            data({ ...frame({ content: 'x' }), id: 'one' }) + data({ ...frame({}, 'stop'), id: 'two' }) + 'data: [DONE]\n\n',
+            'malformed_sse'
+        ],
+        ['data: ' + 'x'.repeat(MAX_EVENT + 1) + '\n\n', 'size_limit'],
+        ['data: {}', 'truncated']
+    ])
         await assert.rejects(() => stream(body(s), new VirtualClock(), 0), e => e.code === code);
     await assert.rejects(async () => {
         for await (const x of readChunks(body('abcd'), undefined, 2))
@@ -58,7 +70,13 @@ test('ordinary JSON and usage shapes', () => {
     assert.equal(normal({ ...base, choices: [{ message: { role: 'assistant', content: 'x' }, finish_reason: 'stop' }], usage: u }).costUsd, '0');
     assert.equal(usage(null).costUsd, null);
     assert.equal(usage({ ...u, prompt_tokens_details: { cached_tokens: 1 } }).cachedTokens, 1);
-    for (const v of [{ ...u, total_tokens: 9 }, { ...u, cost: -1 }, { ...u, prompt_tokens: -1 }, { ...u, prompt_tokens_details: { cached_tokens: 5 } }, { ...u, cost: {} }])
+    for (const v of [
+        { ...u, total_tokens: 9 },
+        { ...u, cost: -1 },
+        { ...u, prompt_tokens: -1 },
+        { ...u, prompt_tokens_details: { cached_tokens: 5 } },
+        { ...u, cost: {} }
+    ])
         assert.throws(() => usage(v));
     assert.throws(() => normal({ ...base, choices: [] }));
     assert.throws(() => normal({ ...base, choices: [{ message: { role: 'user' }, finish_reason: 'stop' }] }));
@@ -71,7 +89,17 @@ test('HTTP errors, numeric/date retry-after, no POST retry, bounded GET retry', 
     assert.equal(retryAfter('Thu, 01 Jan 1970 00:00:02 GMT', 0), 2000);
     assert.equal(retryAfter('invalid'), null);
     assert.equal(retryAfter(null), null);
-    for (const [status, code] of [[400, 'bad_request'], [401, 'auth'], [402, 'credits'], [403, 'forbidden'], [404, 'not_found'], [408, 'timeout'], [429, 'rate_limit'], [500, 'server'], [418, 'http']]) {
+    for (const [status, code] of [
+        [400, 'bad_request'],
+        [401, 'auth'],
+        [402, 'credits'],
+        [403, 'forbidden'],
+        [404, 'not_found'],
+        [408, 'timeout'],
+        [429, 'rate_limit'],
+        [500, 'server'],
+        [418, 'http']
+    ]) {
         let count = 0;
         const client = new Client(async () => {
             count++;
@@ -113,7 +141,12 @@ test('generation reconciliation uses usage precedence and bounded retries', asyn
         if (calls === 1)
             return new Response('', { status: 404 });
         return Response.json({ data: {
-                id: 'gen-1', model: 'example/model', provider_name: 'Example', tokens_prompt: 4, tokens_completion: 2, total_cost: 0
+                id: 'gen-1',
+                model: 'example/model',
+                provider_name: 'Example',
+                tokens_prompt: 4,
+                tokens_completion: 2,
+                total_cost: 0
             } });
     }, clock, 'fake-key');
     const r = await client.complete({ stream: true });
@@ -159,7 +192,12 @@ test('audit: failed stream reconciliation preserves failure and measured duratio
         if (gets === 1)
             return new Response('', { status: 404 });
         return Response.json({ data: {
-                id: 'gen-1', model: base.model, provider_name: base.provider, total_cost: '0.0001', tokens_prompt: 3, tokens_completion: 2
+                id: 'gen-1',
+                model: base.model,
+                provider_name: base.provider,
+                total_cost: '0.0001',
+                tokens_prompt: 3,
+                tokens_completion: 2
             } });
     }, clock);
     await assert.rejects(() => client.complete({ stream: true }), e => e.code === 'midstream_error' && e.partial.elapsedMs === 12 && e.partial.costUsd === '0.0001' && e.partial.costSource === 'generation' && e.partial.totalTokens === 5);
@@ -169,7 +207,11 @@ test('audit: failed stream reconciliation preserves failure and measured duratio
 });
 test('audit: inconsistent generation metadata does not partially mutate successful usage', async () => {
     const client = new Client(async (url) => url.includes('/generation') ? Response.json({ data: {
-            id: base.id, model: base.model, total_cost: '1', tokens_prompt: 4, tokens_completion: 2
+            id: base.id,
+            model: base.model,
+            total_cost: '1',
+            tokens_prompt: 4,
+            tokens_completion: 2
         } }) : Response.json({ ...base, choices: [{ message: { role: 'assistant', content: 'ok' }, finish_reason: 'stop' }], usage: { total_tokens: 5 } }), new VirtualClock());
     const r = await client.complete({});
     assert.equal(r.totalTokens, 5);

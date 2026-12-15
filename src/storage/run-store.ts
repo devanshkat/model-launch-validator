@@ -43,18 +43,35 @@ export function atomicText(path: string, value: string) {
 export function createStore(root: string, c: Config, d: Discovery, p: Plan, mode: Manifest['mode']) {
     const dir = uniqueDir(root);
     const m: Manifest = {
-        schemaVersion: 1, runId: dir.split(/[\\/]/).at(-1)!, mode, startedAt: new Date().toISOString(), completedAt: null, status: 'running', toolVersion: '1.0.0', nodeVersion: process.version, os: process.platform, configHash: p.configHash, datasetHash: p.datasetHash, fixtureVersion: p.fixtureVersion, notice: mode === 'demo' ? NOTICE : null
+        schemaVersion: 1,
+        runId: dir.split(/[\\/]/).at(-1)!,
+        mode,
+        startedAt: new Date().toISOString(),
+        completedAt: null,
+        status: 'running',
+        toolVersion: '1.0.0',
+        nodeVersion: process.version,
+        os: process.platform,
+        configHash: p.configHash,
+        datasetHash: p.datasetHash,
+        fixtureVersion: p.fixtureVersion,
+        notice: mode === 'demo' ? NOTICE : null
     };
     atomicJson(join(dir, 'manifest.json'), m);
     atomicJson(join(dir, 'config.json'), c);
     atomicJson(join(dir, 'discovery.json'), d);
     atomicJson(join(dir, 'plan.json'), p);
     writeFileSync(join(dir, 'attempts.jsonl'), '', { mode: 0o600 });
-    return { dir, manifest: m, append: (a: Attempt) => appendFileSync(join(dir, 'attempts.jsonl'), JSON.stringify(sanitize(a)) + '\n'), finish: (status: Manifest['status']) => {
+    return {
+        dir,
+        manifest: m,
+        append: (a: Attempt) => appendFileSync(join(dir, 'attempts.jsonl'), JSON.stringify(sanitize(a)) + '\n'),
+        finish: (status: Manifest['status']) => {
             m.status = status;
             m.completedAt = new Date().toISOString();
             atomicJson(join(dir, 'manifest.json'), m);
-        } };
+        }
+    };
 }
 const enumVal = (v: unknown, allowed: string[]) => {
     if (typeof v !== 'string' || !allowed.includes(v))
@@ -100,7 +117,11 @@ export function validateAttempt(raw: unknown): Attempt {
         throw new Error('Invalid responseText');
     const attempt = a as unknown as Attempt;
     const { status, phase, dispatched, assertions, reasonCode } = attempt;
-    const requiredIds = phase === 'metadata' ? ['catalog'] : attempt.checkId === 'tools.call' ? ['tool_contract'] : ['terminal', 'text', ...(attempt.checkId === 'tools.roundtrip' ? ['tool_roundtrip'] : attempt.checkId === 'structured.schema' ? ['schema', 'count'] : phase === 'quality' ? ['quality'] : [])];
+    const requiredIds = phase === 'metadata' ? ['catalog'] : attempt.checkId === 'tools.call' ? ['tool_contract'] : [
+        'terminal',
+        'text',
+        ...(attempt.checkId === 'tools.roundtrip' ? ['tool_roundtrip'] : attempt.checkId === 'structured.schema' ? ['schema', 'count'] : phase === 'quality' ? ['quality'] : [])
+    ];
     const ids = new Set(assertions.map(x => x.id));
     const assertPassed = assertions.filter(x => x.id !== 'literal_diagnostic').every(x => x.passed);
     if (ids.size !== assertions.length || assertions.some(x => !requiredIds.includes(x.id) && !(x.id === 'literal_diagnostic' && ['chat.basic', 'stream.basic'].includes(attempt.checkId))))
@@ -126,7 +147,23 @@ export function validateAttempt(raw: unknown): Attempt {
             throw new Error('Missing successful-response evidence');
     }
     else {
-        if (status === 'ERROR' || (status === 'PASS' && phase !== 'metadata') || (status === 'FAIL' && reasonCode !== 'required_unsupported') || attempt.attribution !== 'not_applicable' || attempt.costSource !== 'not_applicable' || [attempt.startedAt, attempt.completedAt, attempt.httpStatus, attempt.generationId, attempt.actualModel, attempt.actualProvider, attempt.finishReason, attempt.elapsedMs, attempt.ttftMs, attempt.lastTextMs, attempt.promptTokens, attempt.completionTokens, attempt.totalTokens, attempt.cachedTokens, attempt.costUsd].some(x => x !== null) || attempt.responseText !== undefined)
+        if (status === 'ERROR' || (status === 'PASS' && phase !== 'metadata') || (status === 'FAIL' && reasonCode !== 'required_unsupported') || attempt.attribution !== 'not_applicable' || attempt.costSource !== 'not_applicable' || [
+            attempt.startedAt,
+            attempt.completedAt,
+            attempt.httpStatus,
+            attempt.generationId,
+            attempt.actualModel,
+            attempt.actualProvider,
+            attempt.finishReason,
+            attempt.elapsedMs,
+            attempt.ttftMs,
+            attempt.lastTextMs,
+            attempt.promptTokens,
+            attempt.completionTokens,
+            attempt.totalTokens,
+            attempt.cachedTokens,
+            attempt.costUsd
+        ].some(x => x !== null) || attempt.responseText !== undefined)
             throw new Error('Invalid undispatched evidence');
     }
     if ((attempt.costUsd !== null) !== ['usage', 'generation'].includes(attempt.costSource))
@@ -225,7 +262,12 @@ export function readRun(dir: string) {
             throw new Error('Attempt contradicts planned skip');
     }
     return {
-        dir, manifest: m as unknown as Manifest, config, discovery: discovery as unknown as Discovery, plan: expectedPlan as Plan, attempts
+        dir,
+        manifest: m as unknown as Manifest,
+        config,
+        discovery: discovery as unknown as Discovery,
+        plan: expectedPlan as Plan,
+        attempts
     };
 }
 export type RunData = ReturnType<typeof readRun>;

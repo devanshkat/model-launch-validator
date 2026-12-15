@@ -82,7 +82,12 @@ export function bodyFor(c: Config, t: TargetPlan, i: Item, call?: Parameters<typ
     // The fixture may specify a smaller cap; emit exactly one wire parameter.
     const { max_tokens, ...fields } = fixtureBody;
     return {
-        model: t.target.modelId, [capParameter(t)]: max_tokens ?? c.maxCompletionTokens, stream: false, ...(t.temperature === null ? {} : { temperature: t.temperature }), provider: { require_parameters: true, ...(t.target.providerTag ? { only: [t.target.providerTag], allow_fallbacks: false } : {}) }, ...fields
+        model: t.target.modelId,
+        [capParameter(t)]: max_tokens ?? c.maxCompletionTokens,
+        stream: false,
+        ...(t.temperature === null ? {} : { temperature: t.temperature }),
+        provider: { require_parameters: true, ...(t.target.providerTag ? { only: [t.target.providerTag], allow_fallbacks: false } : {}) },
+        ...fields
     };
 }
 export const capParameter = (t: TargetPlan) => t.completionCapParameter ?? 'max_tokens';
@@ -112,7 +117,16 @@ export function makePlan(c: Config, d: Discovery, ds: Dataset): Plan {
         if (d.model.max_completion_tokens !== null && c.maxCompletionTokens > d.model.max_completion_tokens)
             throw new Error('Model completion cap insufficient');
         const t: TargetPlan = {
-            target: { modelId: c.model, providerTag: tag, mode: tag ? 'pinned' : 'gateway' }, endpoints, ...(!legacyCap ? { completionCapParameter: 'max_completion_tokens' as const } : {}), temperature: support(endpoints, 'temperature') === 'yes' ? c.temperature : null, tools: support(endpoints, 'tools'), structured: support(endpoints, 'structured_outputs'), forced: support(endpoints, 'tool_choice') === 'yes', items: [], estimate: '0', warnings: []
+            target: { modelId: c.model, providerTag: tag, mode: tag ? 'pinned' : 'gateway' },
+            endpoints,
+            ...(!legacyCap ? { completionCapParameter: 'max_completion_tokens' as const } : {}),
+            temperature: support(endpoints, 'temperature') === 'yes' ? c.temperature : null,
+            tools: support(endpoints, 'tools'),
+            structured: support(endpoints, 'structured_outputs'),
+            forced: support(endpoints, 'tool_choice') === 'yes',
+            items: [],
+            estimate: '0',
+            warnings: []
         };
         const costSources = d.model.pricingOverrides?.length ? [...endpoints, d.model] : endpoints;
         if (costSources.some(e => e.pricingOverrides?.length))
@@ -138,7 +152,13 @@ export function makePlan(c: Config, d: Discovery, ds: Dataset): Plan {
             else if (!enabled && !required && !(cap && s === 'yes'))
                 skip = 'disabled';
             const item: Item = {
-                checkId: id, phase, sampleIndex, skip, blocking, estimatedCostUsd: null, ...(fixture ? { fixture } : {})
+                checkId: id,
+                phase,
+                sampleIndex,
+                skip,
+                blocking,
+                estimatedCostUsd: null,
+                ...(fixture ? { fixture } : {})
             };
             if (!skip && phase !== 'metadata') {
                 const call = id === 'tools.roundtrip' ? { id: 'x'.repeat(128), type: 'function' as const, function: { name: 'get_weather', arguments: '{"city":"Paris"}' } } : undefined;
@@ -171,6 +191,15 @@ export function makePlan(c: Config, d: Discovery, ds: Dataset): Plan {
     if (cost.compare(Money.from(c.maxEstimatedCostUsd)) > 0)
         throw new Error(`Estimated cost ${cost.toString()} exceeds configured budget`);
     return {
-        schemaVersion: 1, fixtureVersion: FIXTURE_VERSION, datasetHash: hash(ds), dataset: ds, configHash: hash(c), benchmarkPrompt: PERF_PROMPT, targets, maxRequests, estimatedCostUsd: cost.toString(), review
+        schemaVersion: 1,
+        fixtureVersion: FIXTURE_VERSION,
+        datasetHash: hash(ds),
+        dataset: ds,
+        configHash: hash(c),
+        benchmarkPrompt: PERF_PROMPT,
+        targets,
+        maxRequests,
+        estimatedCostUsd: cost.toString(),
+        review
     };
 }

@@ -42,7 +42,14 @@ export function aggregate(run: RunData) {
         });
         const findings: Finding[] = [];
         const add = (severity: Finding['severity'], code: string, action: string, a?: Attempt, observed: unknown = null, threshold: unknown = null) => findings.push({
-            severity, code, target: t.target, check: a?.checkId ?? null, evidence: a?.attemptId ?? null, observed, threshold, action
+            severity,
+            code,
+            target: t.target,
+            check: a?.checkId ?? null,
+            evidence: a?.attemptId ?? null,
+            observed,
+            threshold,
+            action
         });
         for (const reason of run.plan.review)
             add('review', 'plan_review', reason);
@@ -79,7 +86,11 @@ export function aggregate(run: RunData) {
         const latency = stats(good.flatMap(a => a.elapsedMs === null ? [] : [a.elapsedMs])), ttft = stats(good.flatMap(a => a.ttftMs === null ? [] : [a.ttftMs])), throughput = stats(good.flatMap(a => a.completionTokens !== null && a.elapsedMs !== null && a.elapsedMs > 0 ? [1000 * a.completionTokens / a.elapsedMs] : []));
         const all = attempts.filter(a => a.dispatched), known = all.flatMap(a => a.costUsd === null ? [] : [a.costUsd]), pc = executed.flatMap(a => a.costUsd === null ? [] : [a.costUsd]);
         const cost = {
-            knownUsd: sumMoney(known).toString(), unknownCount: all.length - known.length, reservedUnknownUsd: sumMoney(all.filter(a => a.costUsd === null).flatMap(a => a.estimatedCostUsd === null ? [] : [a.estimatedCostUsd])).toString(), meanPerformanceUsd: executed.length && pc.length === executed.length ? sumMoney(pc).mean(executed.length) : null, perSuccessfulPerformanceUsd: good.length && pc.length === executed.length ? sumMoney(pc).mean(good.length) : null
+            knownUsd: sumMoney(known).toString(),
+            unknownCount: all.length - known.length,
+            reservedUnknownUsd: sumMoney(all.filter(a => a.costUsd === null).flatMap(a => a.estimatedCostUsd === null ? [] : [a.estimatedCostUsd])).toString(),
+            meanPerformanceUsd: executed.length && pc.length === executed.length ? sumMoney(pc).mean(executed.length) : null,
+            perSuccessfulPerformanceUsd: good.length && pc.length === executed.length ? sumMoney(pc).mean(good.length) : null
         };
         const th = c.thresholds, complete = run.manifest.status === 'completed';
         const gate = (code: string, value: number | null, threshold: number, min: boolean, eligible: boolean, evidence?: Attempt) => {
@@ -100,16 +111,51 @@ export function aggregate(run: RunData) {
             add('review', 'missing_ttft', 'Investigate missing stream timing');
         const verdict: Verdict = findings.some(f => f.severity === 'blocker') ? 'BLOCKED' : findings.some(f => f.severity === 'review') ? 'REVIEW_REQUIRED' : 'READY';
         return {
-            target: t.target, verdict, findings, attempts, counts: countBy(attempts, a => a.status), requests: all.length, quality: {
-                planned: q.length, passed: qp, completedValid: qCompleted, rate: qualityRate, completedAccuracy: qCompleted ? qp / qCompleted : null
-            }, performance: {
-                planned: perf.length, executed: executed.length, passed: good.length, successRate, coverage: perf.length ? executed.length / perf.length : null, counts: countBy(perf, a => a.status), latency, ttft, throughput, completionTokens: stats(good.flatMap(a => a.completionTokens === null ? [] : [a.completionTokens])), cachedTokens: stats(good.flatMap(a => a.cachedTokens === null ? [] : [a.cachedTokens]))
-            }, cost, observedProviders: countBy(all, a => a.actualProvider ?? 'unknown'), finishReasons: countBy(all, a => a.finishReason ?? 'unknown'), errors: countBy(all.filter(a => a.status === 'ERROR'), a => a.reasonCode ?? 'unknown')
+            target: t.target,
+            verdict,
+            findings,
+            attempts,
+            counts: countBy(attempts, a => a.status),
+            requests: all.length,
+            quality: {
+                planned: q.length,
+                passed: qp,
+                completedValid: qCompleted,
+                rate: qualityRate,
+                completedAccuracy: qCompleted ? qp / qCompleted : null
+            },
+            performance: {
+                planned: perf.length,
+                executed: executed.length,
+                passed: good.length,
+                successRate,
+                coverage: perf.length ? executed.length / perf.length : null,
+                counts: countBy(perf, a => a.status),
+                latency,
+                ttft,
+                throughput,
+                completionTokens: stats(good.flatMap(a => a.completionTokens === null ? [] : [a.completionTokens])),
+                cachedTokens: stats(good.flatMap(a => a.cachedTokens === null ? [] : [a.cachedTokens]))
+            },
+            cost,
+            observedProviders: countBy(all, a => a.actualProvider ?? 'unknown'),
+            finishReasons: countBy(all, a => a.finishReason ?? 'unknown'),
+            errors: countBy(all.filter(a => a.status === 'ERROR'), a => a.reasonCode ?? 'unknown')
         };
     });
     const verdict: Verdict = targets.some(t => t.verdict === 'BLOCKED') ? 'BLOCKED' : targets.some(t => t.verdict === 'REVIEW_REQUIRED') || run.manifest.status !== 'completed' ? 'REVIEW_REQUIRED' : 'READY';
     return {
-        schemaVersion: 1 as const, notice: run.manifest.notice, runId: run.manifest.runId, verdict, mode: run.manifest.mode, status: run.manifest.status, thresholds: c.thresholds, plannedRequests: run.plan.maxRequests, estimatedCostUsd: run.plan.estimatedCostUsd, requests: targets.reduce((n, t) => n + t.requests, 0), targets
+        schemaVersion: 1 as const,
+        notice: run.manifest.notice,
+        runId: run.manifest.runId,
+        verdict,
+        mode: run.manifest.mode,
+        status: run.manifest.status,
+        thresholds: c.thresholds,
+        plannedRequests: run.plan.maxRequests,
+        estimatedCostUsd: run.plan.estimatedCostUsd,
+        requests: targets.reduce((n, t) => n + t.requests, 0),
+        targets
     };
 }
 export type Summary = ReturnType<typeof aggregate>;

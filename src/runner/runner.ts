@@ -12,7 +12,31 @@ import { Scheduler, pool } from './scheduler.js';
 export const attemptId = (targetIndex: number, i: Item) => `${targetIndex + 1}:${i.checkId}:${i.sampleIndex ?? 0}`;
 export function emptyAttempt(t: TargetPlan, i: Item, index: number): Attempt {
     return {
-        schemaVersion: 1, attemptId: attemptId(index, i), target: t.target, checkId: i.checkId, phase: i.phase, sampleIndex: i.sampleIndex, status: 'SKIP', reasonCode: null, message: null, startedAt: null, completedAt: null, dispatched: false, httpStatus: null, generationId: null, actualModel: null, actualProvider: null, attribution: 'not_applicable', finishReason: null, elapsedMs: null, ttftMs: null, lastTextMs: null, ...emptyUsage(), costSource: 'not_applicable', estimatedCostUsd: i.estimatedCostUsd, assertions: []
+        schemaVersion: 1,
+        attemptId: attemptId(index, i),
+        target: t.target,
+        checkId: i.checkId,
+        phase: i.phase,
+        sampleIndex: i.sampleIndex,
+        status: 'SKIP',
+        reasonCode: null,
+        message: null,
+        startedAt: null,
+        completedAt: null,
+        dispatched: false,
+        httpStatus: null,
+        generationId: null,
+        actualModel: null,
+        actualProvider: null,
+        attribution: 'not_applicable',
+        finishReason: null,
+        elapsedMs: null,
+        ttftMs: null,
+        lastTextMs: null,
+        ...emptyUsage(),
+        costSource: 'not_applicable',
+        estimatedCostUsd: i.estimatedCostUsd,
+        assertions: []
     };
 }
 export async function run(c: Config, d: Discovery, p: Plan, client: Client, mode: Manifest['mode'], signal: AbortSignal, progress: (s: string) => void = () => { }) {

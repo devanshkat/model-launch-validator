@@ -25,7 +25,14 @@ export async function demo(root: string, progress: (s: string) => void = () => {
     if (baseline.summary.verdict !== 'READY' || candidate.summary.verdict !== 'BLOCKED' || comparison.comparison.outcome !== 'REGRESSION')
         throw new Error('Synthetic demo did not produce expected outcomes');
     const result = {
-        notice: NOTICE, dir, baseline: baseline.data.dir, baselineVerdict: baseline.summary.verdict, candidate: candidate.data.dir, candidateVerdict: candidate.summary.verdict, comparison: comparison.dir, outcome: comparison.comparison.outcome
+        notice: NOTICE,
+        dir,
+        baseline: baseline.data.dir,
+        baselineVerdict: baseline.summary.verdict,
+        candidate: candidate.data.dir,
+        candidateVerdict: candidate.summary.verdict,
+        comparison: comparison.dir,
+        outcome: comparison.comparison.outcome
     };
     atomicJson(join(dir, 'demo-index.json'), result);
     return result;
