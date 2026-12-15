@@ -1,0 +1,14 @@
+Selected terminal output from local frontend unit verification (2026-12-14 Pacific time).
+
+> mlv-security-dashboard@1.0.0 test
+> vitest run
+
+ RUN  v3.2.6 /app
+
+ ✓ tests/format.unit.test.ts (4 tests) 2ms
+ ✓ tests/api.unit.test.ts (3 tests) 5ms
+
+ Test Files  2 passed (2)
+      Tests  7 passed (7)
+   Start at  05:53:27
+   Duration  1.36s (transform 111ms, setup 0ms, collect 238ms, tests 7ms, environment 0ms, prepare 1.66s)

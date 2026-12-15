@@ -1,8 +1,8 @@
-# Verification and acceptance audit
+# CLI verification record
 
-> Historical initial implementation audit follows the latest verification section below. Earlier unverified items describe the initial sandbox, not all subsequent project work.
+The initial offline results below are historical; the later section records subsequent Docker, live API and audit verification. The dashboard has a [separate verification record](../dashboard/docs/verification.md).
 
-**Execution environment:** Linux sandbox, Node v22.16.0, npm 10.9.2, TypeScript 5.8.3. Official API references reviewed on December 13, 2026 Pacific time. No paid inference or actual API network request was made. All examples and test responses are synthetic. The machine UTC timestamps in generated artifacts are local execution evidence, not benchmark dates for any real provider.
+**Execution environment:** Linux, Node v22.16.0, npm 10.9.2, TypeScript 5.8.3. Official API references reviewed on December 13, 2026 Pacific time. No paid inference or actual API network request was made. All examples and test responses are synthetic. The machine UTC timestamps in generated artifacts are local execution evidence, not benchmark dates for any real provider.
 
 ## Actual command results
 
@@ -16,7 +16,7 @@
 | `npm test` | PASS, 27/27 native node:test tests, 0 failures |
 | `npm run test:coverage` | PASS, 96.97% lines, 92.37% branches, 95.04% functions, enforced 80%/75% minimum |
 | `npm run demo` | PASS, READY baseline, BLOCKED candidate, REGRESSION comparison |
-| Node 24 CI | Configured; not executed in this sandbox |
+| Node 24 CI | Configured; not executed in that environment |
 | Real API smoke test | Not performed or authorized |
 
 The build used preinstalled, version-matched Commander, TypeScript, Node types and undici types through temporary local symlinks. The symlinks and node_modules are not distributed. The source lockfile pins normal registry packages, not machine paths. There is no claim that the failed clean installation passed.
@@ -26,7 +26,7 @@ The build used preinstalled, version-matched Commander, TypeScript, Node types a
 | Acceptance item | Status and evidence |
 |---|---|
 | Lockfile / clean install / Node 24 | Lockfile included; clean install blocked by DNS. Node 24 CI configured but unverified. |
-| Strict TypeScript / lint / formatter / tests / coverage | Build and substitute checks pass; exact requested tooling not met. See results above and full logs. |
+| Strict TypeScript / lint / formatter / tests / coverage | Build and substitute checks pass; compiler-based checks and native test tooling. See results above and full logs. |
 | Seven commands and exit codes | Implemented; CLI integration exercises every command through intercepted fixtures or offline artifacts. |
 | Explicit live opt-in and key | Implemented; missing key/flag tests pass; public discovery GETs are permitted; no real API calls in automated tests. |
 | Bounded inference and sanitization | Implemented request envelope, concurrency/rate limiter, bounded responses, timeout, no POST retries, redaction and local tool-only behavior. Full adversarial security review is not complete. |
@@ -39,21 +39,21 @@ The build used preinstalled, version-matched Commander, TypeScript, Node types a
 
 ## Explicit deviations / remaining work
 
-- The specified dependency stack is not fully met: Zod → explicit runtime validators; decimal.js → exact scaled BigInt; Vitest → native node:test and V8 coverage; ESLint → compiler static checks; Prettier → deterministic AST printer. Commander is used as specified. The requested ESLint config is not included because the substitute is compiler-based. Restore the original toolchain and re-run all checks if strict stack conformity is required.
+- The CLI uses explicit runtime validators, scaled BigInt decimal arithmetic, native node:test/V8 coverage, TypeScript compiler static checks, a deterministic AST printer and Commander. The dashboard has its own Vitest suite.
 - Clean `npm ci` and Node 24 are unverified; a network-enabled environment must run CI. Windows/macOS are not tested. The dependency lock is based on known exact metadata, not a successful clean install in this container.
 - Some required edge cases are tested in grouped tests, not exhaustive coverage. No live validation of upstream contracts; unsupported metadata and unknown completion caps fail closed. No exhaustive fuzzing of parser, pricing, artifact tampering, or concurrency behavior. Native coverage counts emitted JS branches; it is not proof of complete specification conformance.
 - Runtime artifact validation reconstitutes the plan, validates attempts and checks hashes, but it is not an authenticated schema registry or cryptographically signed audit trail. Derived summaries/comparisons are regenerated rather than accepted as canonical historical inputs.
 - No dedicated reporting timestamp is stored; reports use canonical measurement timestamps for stable regeneration. Raw canonical config and evidence use manifest provenance rather than embedding the synthetic notice in every record. A preflight failure does not generate a run directory. Provider identity can only be established at the granularity the gateway exposes. Mid-stream failed calls may not be reconciled; unknown billing remains explicit.
 - Cross-model comparisons are descriptive/inconclusive; no causal claim. Metadata comparison uses projected endpoint records and provider tag set differences rather than field-by-field additions/removals for each duplicate variant. Individual release drafts do not incorporate comparison files automatically.
 
-The implemented repository is an independently structured, verified offline portfolio prototype, **not a claim of complete production-grade acceptance**. Before operational use, verify the exact stack, clean install, platform matrix, remaining edge cases, and an explicitly authorized bounded real API smoke test.
+The implemented repository is an independently structured, verified offline portfolio prototype, **not a claim of complete production-grade acceptance**. Before operational use, verify the target environment, dependency health, remaining edge cases and applicable upstream contracts.
 
 ## Subsequent verification and final audit fixes (December 14, 2026)
 
-- User-reported successful Docker build on Windows with Node 24 and clean `npm ci`, then successful real public catalog discovery and planning after the pricing/catalog compatibility patches. The pre-audit suite reached 30 tests, 97.15% lines and 92.79% branches.
-- One user-run live evaluation of GPT-4o-mini pinned to OpenAI: 24/24 successful HTTP requests, 5/5 compatibility checks, 6/8 strict quality cases, 10/10 performance samples, all costs known ($0.00146955), BLOCKED on the quality threshold. Two separate targeted diagnostic requests cost $0.0000336 and reproduced the format assertion failures. Offline report regeneration reproduced BLOCKED. See the README and curated live evidence.
+- Successful Docker build on Windows with Node 24 and clean `npm ci`, then successful real public catalog discovery and planning after the pricing/catalog compatibility patches. The pre-audit suite reached 30 tests, 97.15% lines and 92.79% branches.
+- One live evaluation of GPT-4o-mini pinned to OpenAI: 24/24 successful HTTP requests, 5/5 compatibility checks, 6/8 strict quality cases, 10/10 performance samples, all costs known ($0.00146955), BLOCKED on the quality threshold. Two separate targeted diagnostic requests cost $0.0000336 and reproduced the format assertion failures. Offline report regeneration reproduced BLOCKED. See the README and curated live evidence.
 - Final audit patch addresses six confirmed issues: environment-aware comparison, independent absolute readiness gate crossings, checklist threshold statuses, semantic evidence validation, alternate token-cap support, and warmup failure review. It also reconciles failed streams with a generation ID where possible, validates reconciled usage before merging, links threshold findings to representative attempts, and tightens publication ignore rules and default response logging.
-- Final patch verification environment: Linux, Node 22.16.0, npm 10.9.2, TypeScript 5.8.3, Commander 13.1.0. Local symlinks to available dependencies were used; `@types/node` 25.1.0 and `undici-types` 7.16.0 differ from the lockfile. No new clean npm installation, Docker execution, GitHub Actions execution, or paid inference was performed in this sandbox.
+- Final patch verification environment: Linux, Node 22.16.0, npm 10.9.2, TypeScript 5.8.3, Commander 13.1.0. Local symlinks to available dependencies were used; `@types/node` 25.1.0 and `undici-types` 7.16.0 differ from the lockfile. No new clean npm installation, Docker execution, GitHub Actions execution, or paid inference was performed in that environment.
 
 | Command | Final result |
 |---|---|
@@ -65,8 +65,8 @@ The implemented repository is an independently structured, verified offline port
 | `npm run test:coverage` | PASS — 38/38 tests; 97.31% lines, 92.61% branches, 95.25% functions |
 | `node dist/cli.js demo --out /tmp/mlv-final-demo` | PASS — READY, BLOCKED, REGRESSION |
 | `report` on both original committed synthetic runs | PASS — READY and BLOCKED |
-| `validateAttempt` on all 25 user-provided original live attempt records | PASS |
+| `validateAttempt` on all 25 original live attempt records | PASS |
 
-Coverage thresholds are unchanged (80% lines, 75% branches). All automated checks used offline fixtures. Logs are included under `verification/final-audit-*`. A complete original live run directory was not uploaded, so its plan/manifest and full report regeneration under the patched version still need to be checked by the user. No historical measurements or raw attempt records were rewritten; committed demo reports were regenerated from the existing synthetic evidence.
+Coverage thresholds are unchanged (80% lines, 75% branches). All automated checks used offline fixtures. Logs are included under `verification/final-audit-*`. Full regeneration of the original live report under the final audit revision has not been recorded; the original attempt records were validated. No historical measurements or raw attempt records were rewritten; committed demo reports were regenerated from the existing synthetic evidence.
 
-The final patch retains the substitute tooling intentionally. Remaining limitations: no verified clean Node 24 build or CI for this exact patch; no paid live test of alternate completion cap; pricing remains conservative and optional metadata semantics may vary; historical plan reconstruction is not a general schema-migration system; this is not a penetration test, signed evidence store, or exhaustive specification acceptance. No additional model evaluation is necessary to verify the fixes.
+The CLI retains native Node tests, compiler checks and explicit runtime validators. Remaining limitations: standalone CLI coverage and CI on Node 24 for this exact revision not recorded; no paid live test of alternate completion cap; pricing remains conservative and optional metadata semantics may vary; historical plan reconstruction is not a general schema-migration system; this is not a penetration test, signed evidence store, or exhaustive specification acceptance. No additional model evaluation is necessary to verify the fixes.

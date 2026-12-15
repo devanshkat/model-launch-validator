@@ -38,4 +38,8 @@ flowchart TD
 
 ## Security and portability
 
-The API origin is fixed; model path components are separately encoded; redirects are refused. Headers, raw errors, reasoning traces and raw response text are not persisted by default. Sanitization removes common key patterns and bounds output. Only synthetic/nonconfidential prompts are appropriate. No tool is actually executed. Run IDs do not contain model IDs or arbitrary user path segments. The CLI is intended for Node 24 LTS; Node 22.16 was available for local validation. All filesystem paths are built with Node path utilities; Windows and macOS have not been executed locally.
+The API origin is fixed; model path components are separately encoded; redirects are refused. Headers, raw errors, reasoning traces and raw response text are not persisted by default. Sanitization removes common key patterns and bounds output. Only synthetic/nonconfidential prompts are appropriate. No tool is actually executed. Run IDs do not contain model IDs or arbitrary user path segments. The CLI is intended for Node 24 LTS; Node 22.16 was available for local validation. All filesystem paths are built with Node path utilities; Native Windows and macOS execution are not verified; Docker Desktop on Windows has been used for the live workflow.
+
+## Dashboard extension
+
+The offline dashboard invokes the same planner, runner and comparison logic via a fixed JSON adapter, without changing the CLI contracts. See [dashboard architecture](../dashboard/docs/architecture.md).

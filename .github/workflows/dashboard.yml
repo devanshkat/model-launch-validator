@@ -1,0 +1,57 @@
+name: Dashboard offline verification
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      mongo:
+        image: mongo:8.0.16
+        ports: ['27017:27017']
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand(\"ping\").ok'"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24', cache: npm}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: npm ci && npm run build
+      - run: pip install -r dashboard/backend/requirements-dev.txt
+      - working-directory: dashboard/backend
+        run: ruff check app tests && python -m compileall -q app
+      - working-directory: dashboard/backend
+        env:
+          TEST_MONGO_URI: mongodb://localhost:27017
+        run: python -m pytest -v -s
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - working-directory: dashboard/frontend
+        run: npm ci
+      - working-directory: dashboard/frontend
+        run: npm run check && npm run test && npm run build
+      - working-directory: dashboard/frontend
+        run: npx playwright install --with-deps chromium
+      - run: docker compose up --build -d --wait --wait-timeout 180
+      - working-directory: dashboard/frontend
+        run: npm run test:e2e
+      - if: always()
+        run: docker compose logs --no-color > dashboard-compose.log
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dashboard-verification
+          path: |
+            dashboard-compose.log
+            dashboard/frontend/playwright-report/
+            dashboard/frontend/test-results/
+      - if: always()
+        run: docker compose down -v

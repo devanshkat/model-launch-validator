@@ -1,0 +1,8 @@
+Selected terminal output from local backend verification (2026-12-14 Pacific time).
+
+platform linux -- Python 3.13.18, pytest-9.0.2, pluggy-1.7.0 -- /usr/local/bin/python
+collecting ... collected 34 items
+Mongo explain winningPlan: {'isCached': False, 'stage': 'LIMIT', 'limitAmount': 20, 'inputStage': {'stage': 'FETCH', 'inputStage': {'stage': 'IXSCAN', 'keyPattern': {'run_id': 1, 'status': 1, 'case_key': 1}, 'indexName': 'results_run_status_case', 'isMultiKey': False, 'multiKeyPaths': {'run_id': [], 'status': [], 'case_key': []}, 'isUnique': False, 'isSparse': False, 'isPartial': False, 'indexVersion': 2, 'direction': 'forward', 'indexBounds': {'run_id': ['["fc27e38f-72ae-4d10-9937-ecd95f56822b", "fc27e38f-72ae-4d10-9937-ecd95f56822b"]'], 'status': ['["FAIL", "FAIL"]'], 'case_key': ['[MinKey, MaxKey]']}}}}
+  /usr/local/lib/python3.13/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+======================== 34 passed, 1 warning in 1.55s =========================
+All checks passed!

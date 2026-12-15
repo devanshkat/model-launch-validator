@@ -8,3 +8,30 @@ coverage/
 !.env.example
 .npmrc
 *.zip
+
+# Dashboard local state and generated output
+/dashboard-artifacts/
+/dashboard/frontend/.svelte-kit/
+/dashboard/frontend/build/
+/dashboard/frontend/playwright-report/
+/dashboard/frontend/test-results/
+/dashboard/backend/.pytest_cache/
+/dashboard/backend/.venv/
+**/__pycache__/
+*.py[cod]
+
+# Local configurations, test output and private working notes
+/configs/live.json
+/dashboard/backend/.ruff_cache/
+/dashboard-compose.log
+/dashboard/docs/application.md
+/dashboard/docs/resume-bullets.tex
+/dashboard/docs/interview.md
+/dashboard/docs/merge-instructions.md
+
+# Intermediate verification logs (final evidence is retained separately)
+/dashboard/docs/verification/backend.log
+/dashboard/docs/verification/browser-components-earlier.log
+/dashboard/docs/verification/browser-components-interrupted.log
+/dashboard/docs/verification/engine-coverage-interrupted.log
+/dashboard/docs/verification/svelte-components.log
