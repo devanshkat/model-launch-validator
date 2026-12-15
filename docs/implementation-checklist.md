@@ -1,9 +1,13 @@
-# Implementation checklist
+# Component map
 
-1. Foundation: CLI, versioned config, discovery, exact targets, fixture transport.
-2. Inference: bounded HTTP, SSE, errors, timing, reconciliation, assertions.
-3. Evaluation: dataset, planning, decimal spend reservation, scheduler, persistence.
-4. Operations: metrics, verdicts, comparison, reports, checklist, release notes.
-5. Verification: offline tests/demo, CI, docs, acceptance audit.
+| Area | Source |
+|---|---|
+| CLI and configuration | `src/cli.ts`, `src/config.ts`, `src/types.ts` |
+| Discovery and inference | `src/discovery/`, `src/api/` |
+| Evaluation planning and execution | `src/planning/`, `src/checks/`, `src/runner/` |
+| Evidence and regression reporting | `src/storage/`, `src/metrics/`, `src/reports/` |
+| Offline fixtures | `src/demo/`, `datasets/`, `examples/demo/` |
+| Dashboard adapter and service | `dashboard/engine/`, `dashboard/backend/` |
+| Browser interface | `dashboard/frontend/` |
 
-See verification.md for actual results and deviations. Do not interpret unchecked or unverified criteria as passed.
+See [CLI verification](verification.md) and [dashboard verification](../dashboard/docs/verification.md) for executed checks and limitations.

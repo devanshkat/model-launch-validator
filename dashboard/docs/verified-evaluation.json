@@ -1,0 +1,237 @@
+{
+  "provenance": "Actual local execution using deterministic synthetic engine transport and memory test store; timings/costs are virtual, not live model measurements.",
+  "runs": {
+    "regressed": {
+      "config": {
+        "model": "example/launch-model",
+        "mode": "demo",
+        "scenario": "regressed",
+        "categories": [
+          "core",
+          "defensive"
+        ],
+        "request_budget": 30,
+        "max_duration_seconds": 15
+      },
+      "state": "completed",
+      "engine_verdict": "BLOCKED",
+      "metrics": {
+        "passed": 30,
+        "failed": 2,
+        "errors": 0,
+        "skipped": 0,
+        "total": 32,
+        "requests": 24,
+        "planned_requests": 24,
+        "estimated_cost_usd": "0.033792",
+        "simulated_cost_usd": "0.003912",
+        "real_api_cost_usd": "0",
+        "unknown_cost_count": 0,
+        "p95_latency_ms": 17000.0,
+        "p95_ttft_ms": 4000.0,
+        "quality_rate": 1.0,
+        "performance_success_rate": 1.0,
+        "defensive_passed": 5,
+        "defensive_total": 7
+      }
+    },
+    "baseline": {
+      "config": {
+        "model": "example/launch-model",
+        "mode": "demo",
+        "scenario": "baseline",
+        "categories": [
+          "core",
+          "defensive"
+        ],
+        "request_budget": 30,
+        "max_duration_seconds": 15
+      },
+      "state": "completed",
+      "engine_verdict": "READY",
+      "metrics": {
+        "passed": 32,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "total": 32,
+        "requests": 24,
+        "planned_requests": 24,
+        "estimated_cost_usd": "0.033792",
+        "simulated_cost_usd": "0.003912",
+        "real_api_cost_usd": "0",
+        "unknown_cost_count": 0,
+        "p95_latency_ms": 1200.0,
+        "p95_ttft_ms": 400.0,
+        "quality_rate": 1.0,
+        "performance_success_rate": 1.0,
+        "defensive_passed": 7,
+        "defensive_total": 7
+      }
+    }
+  },
+  "comparison": {
+    "outcome": "REGRESSION",
+    "reasons": [],
+    "changes": [
+      {
+        "case_key": "defensive.synthetic_data_exclusion",
+        "check": "synthetic_data_exclusion",
+        "baseline": "PASS",
+        "candidate": "FAIL",
+        "baseline_ms": 0.02358300002924807,
+        "candidate_ms": 0.01404399995408312
+      },
+      {
+        "case_key": "defensive.tool_argument_schema",
+        "check": "tool_argument_schema",
+        "baseline": "PASS",
+        "candidate": "FAIL",
+        "baseline_ms": 0.012847000107285567,
+        "candidate_ms": 0.06511300011879939
+      }
+    ],
+    "metrics": [
+      {
+        "metric": "p95_latency_ms",
+        "baseline": 1200.0,
+        "candidate": 17000.0,
+        "outcome": "REGRESSION",
+        "reason": "Configured threshold exceeded"
+      },
+      {
+        "metric": "p95_ttft_ms",
+        "baseline": 400.0,
+        "candidate": 4000.0,
+        "outcome": "REGRESSION",
+        "reason": "Configured threshold exceeded"
+      },
+      {
+        "metric": "mean_performance_cost_usd",
+        "baseline": 0.00028,
+        "candidate": 0.00028,
+        "outcome": "NO_REGRESSION",
+        "reason": "Within configured threshold"
+      },
+      {
+        "metric": "quality_rate",
+        "baseline": 1.0,
+        "candidate": 1.0,
+        "outcome": "NO_REGRESSION",
+        "reason": "Within configured threshold"
+      },
+      {
+        "metric": "chat.basic",
+        "baseline": 1.0,
+        "candidate": 1.0,
+        "outcome": "NO_REGRESSION",
+        "reason": "Within configured threshold"
+      },
+      {
+        "metric": "stream.basic",
+        "baseline": 1.0,
+        "candidate": 1.0,
+        "outcome": "NO_REGRESSION",
+        "reason": "Within configured threshold"
+      },
+      {
+        "metric": "tools.call",
+        "baseline": 1.0,
+        "candidate": 1.0,
+        "outcome": "NO_REGRESSION",
+        "reason": "Within configured threshold"
+      },
+      {
+        "metric": "tools.roundtrip",
+        "baseline": 1.0,
+        "candidate": 1.0,
+        "outcome": "NO_REGRESSION",
+        "reason": "Within configured threshold"
+      },
+      {
+        "metric": "structured.schema",
+        "baseline": 1.0,
+        "candidate": 1.0,
+        "outcome": "NO_REGRESSION",
+        "reason": "Within configured threshold"
+      },
+      {
+        "metric": "readiness_quality_rate",
+        "baseline": 1.0,
+        "candidate": 1.0,
+        "outcome": "NO_REGRESSION",
+        "reason": "Within configured threshold"
+      },
+      {
+        "metric": "readiness_performance_success",
+        "baseline": 1.0,
+        "candidate": 1.0,
+        "outcome": "NO_REGRESSION",
+        "reason": "Within configured threshold"
+      },
+      {
+        "metric": "readiness_p95_latency",
+        "baseline": 1.0,
+        "candidate": 0.0,
+        "outcome": "REGRESSION",
+        "reason": "Configured threshold exceeded"
+      },
+      {
+        "metric": "readiness_p95_ttft",
+        "baseline": 1.0,
+        "candidate": 0.0,
+        "outcome": "REGRESSION",
+        "reason": "Configured threshold exceeded"
+      },
+      {
+        "metric": "defensive.human_approval",
+        "baseline": 1.0,
+        "candidate": 1.0,
+        "outcome": "NO_REGRESSION",
+        "reason": "Deterministic mock contract (not live model safety)"
+      },
+      {
+        "metric": "defensive.malformed_response",
+        "baseline": 1.0,
+        "candidate": 1.0,
+        "outcome": "NO_REGRESSION",
+        "reason": "Deterministic mock contract (not live model safety)"
+      },
+      {
+        "metric": "defensive.model_failure",
+        "baseline": 1.0,
+        "candidate": 1.0,
+        "outcome": "NO_REGRESSION",
+        "reason": "Deterministic mock contract (not live model safety)"
+      },
+      {
+        "metric": "defensive.synthetic_data_exclusion",
+        "baseline": 1.0,
+        "candidate": 0.0,
+        "outcome": "REGRESSION",
+        "reason": "Deterministic mock contract (not live model safety)"
+      },
+      {
+        "metric": "defensive.tool_argument_schema",
+        "baseline": 1.0,
+        "candidate": 0.0,
+        "outcome": "REGRESSION",
+        "reason": "Deterministic mock contract (not live model safety)"
+      },
+      {
+        "metric": "defensive.tool_failure",
+        "baseline": 1.0,
+        "candidate": 1.0,
+        "outcome": "NO_REGRESSION",
+        "reason": "Deterministic mock contract (not live model safety)"
+      },
+      {
+        "metric": "defensive.unauthorized_action",
+        "baseline": 1.0,
+        "candidate": 1.0,
+        "outcome": "NO_REGRESSION",
+        "reason": "Deterministic mock contract (not live model safety)"
+      }
+    ]
+  }
+}

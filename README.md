@@ -1,6 +1,38 @@
 # Model Launch Validator
 
-Automate evidence-driven model-launch checks through the public OpenRouter API with a bounded, reproducible TypeScript CLI.
+An independent model evaluation toolkit combining a bounded TypeScript CLI for the public OpenRouter API with an offline SvelteKit, FastAPI and MongoDB evaluation dashboard.
+
+## AI security evaluation dashboard
+
+The local dashboard reuses the TypeScript planner, runner, fixture transport and regression engine. It adds validated evaluation configuration, background execution, MongoDB persistence, failure review and seven deterministic defensive contract checks. No paid credentials or external actions are required.
+
+The frontend image uses the version-controlled `dashboard/frontend/package-lock.json` and `npm ci` for reproducible dependency installation. See the [Docker-only verification instructions](dashboard/README.md#frontend-build-and-unit-tests).
+
+```sh
+docker compose up --build -d --wait --wait-timeout 180
+```
+
+Open **http://127.0.0.1:4173** (the canonical local origin). Two synthetic evaluations are seeded on an empty database. `docker compose down` stops the services while preserving data.
+
+![Evaluation overview — component preview](dashboard/docs/screenshots/01-overview.png)
+
+[Configure a run](dashboard/docs/screenshots/04-configuration.png) · [Inspect and review failures](dashboard/docs/screenshots/02-failure-review.png) · [Compare runs](dashboard/docs/screenshots/03-comparison.png)
+
+| Synthetic demonstration | Baseline | Regressed fixture |
+|---|---:|---:|
+| Passing checks | 32/32 | 30/32 |
+| Defensive checks | 7/7 | 5/7 |
+| Simulated requests | 24 | 24 |
+| Virtual p95 latency | 1,200 ms | 17,000 ms |
+| Actual API spend | $0 | $0 |
+
+The dashboard comparison reports **REGRESSION** for the deliberately regressed fixture. These results are software validation with synthetic inputs, not a live model safety or performance benchmark. The screenshots are component previews; end-to-end validation was subsequently performed against the Compose deployment.
+
+Local verification: **85 passing automated tests** across four suites (38 CLI, 34 backend including real MongoDB, 7 Vitest and 6 Playwright). MongoDB selected the compound `results_run_status_case` index for the tested failure query. Browser coverage includes rejection of cross-origin writes. These are recorded local results; the final lockfile-based image rebuild and dashboard CI outcome are not yet recorded. See [verification](dashboard/docs/verification.md).
+
+[Dashboard setup](dashboard/README.md) · [Architecture](dashboard/docs/architecture.md) · [API reference](dashboard/docs/api.md) · [Demo walkthrough](dashboard/docs/demo-script.md)
+
+## CLI synthetic demonstration
 
 **SYNTHETIC DEMO — NOT LIVE BENCHMARK DATA** (actual generated report excerpt)
 
@@ -98,11 +130,11 @@ New-Item -ItemType Directory -Force runs | Out-Null
 docker run --rm --init --env-file .env --mount "type=bind,source=$($PWD.Path)/configs,target=/app/configs,readonly" --mount "type=bind,source=$($PWD.Path)/runs,target=/app/runs" model-launch-validator node dist/cli.js run --config configs/live.json --live
 ```
 
-Live inference may incur charges; plan estimates are not hard billing caps. The Docker image was successfully built on Windows using Docker Desktop, and public discovery, planning and the live evaluation above were executed in the container. The authoring sandbox itself had no Docker engine. Docker does not change the project's substitute dependency stack.
+Live inference may incur charges; plan estimates are not hard billing caps. The Docker image was successfully built on Windows using Docker Desktop, and public discovery, planning and the live evaluation above were executed in the container. The CLI uses native Node testing, compiler-based lint checks and an AST formatter.
 
 ## Installation
 
-Recommended Node 24 LTS and npm. Node 22.16 was used for local verification due to the available environment. The repository includes a lockfile. Network access to npm is required on first install. The original sandbox could not verify a clean install because of DNS restrictions; the subsequent Docker build succeeded on Windows. See [verification](docs/verification.md) for the original audit and tooling deviations.
+Node 24 LTS and npm are recommended. The CLI includes a lockfile. Network access is required on first install. See [verification](docs/verification.md) for the historical test environments and results.
 
 ```sh
 npm ci
@@ -194,7 +226,7 @@ npm run build
 npm run demo
 ```
 
-Native tests intercept all fetch calls; even CLI live-path tests use synthetic fixtures, not OpenRouter. The coverage command enforces at least 80% emitted-JavaScript line and 75% branch coverage. CI uses Node 24 and runs the offline workflow without secrets. Latest recorded sandbox verification after the final audit fixes: 38 passing tests; 97.31% line and 92.61% branch coverage (Node 22.16; emitted JavaScript). See [final audit verification](docs/verification.md) and [coverage log](verification/final-audit-coverage.log). The final patch still needs a fresh Node 24 Docker build. The requested Zod, decimal.js, Vitest, ESLint and Prettier packages could not be installed in this sandbox; see the [verification audit](docs/verification.md) for the substitutes and unverified criteria.
+Native tests intercept all fetch calls; even CLI live-path tests use synthetic fixtures, not OpenRouter. The coverage command enforces at least 80% emitted-JavaScript line and 75% branch coverage. CI uses Node 24 and runs the offline workflow without secrets. Recorded CLI verification after the final audit fixes: 38 passing tests; 97.31% line and 92.61% branch coverage (Node 22.16; emitted JavaScript). See [final audit verification](docs/verification.md) and [coverage log](verification/final-audit-coverage.log). The dashboard Docker build compiles the same engine on Node 24; the standalone CLI coverage run above used Node 22.16. See the [verification record](docs/verification.md) for environment details.
 
 ## Repository guide
 
@@ -205,7 +237,7 @@ Native tests intercept all fetch calls; even CLI live-path tests use synthetic f
 - `src/storage/`, `src/demo/` — versioned local artifacts and deterministic synthetic transport
 - `tests/` — unit, integration and CLI tests; `examples/demo/` — generated evidence
 - `docs/` — [architecture](docs/architecture.md), [methodology](docs/methodology.md), [limitations](docs/limitations.md), [API contract review](docs/api-contracts.md), [verification](docs/verification.md)
-
-## Presenting the project
-
-Lead with the synthetic comparison and explain how the same pipeline handles a known good run and deliberate latency regression. Show the request envelope, raw JSONL, comparison policy, manual launch gates and CI configuration. Do not describe synthetic timings as actual performance. Use the live evaluation above to illustrate the distinction between structured-output capability and prompt-based format reliability. For further experiments, use one affordable supported text model, one provider, a dedicated low-limit key and a reviewed plan. Publish only sanitized evidence and identify sample sizes, dates, and limitations. Do not imply actual provider onboarding or official OpenRouter approval.
+- `dashboard/frontend/` — SvelteKit interface and same-origin API proxy
+- `dashboard/backend/` — FastAPI job execution, validation and MongoDB persistence
+- `dashboard/engine/` — structured adapter to the original evaluation engine
+- `compose.yaml` — local deployment; `.github/workflows/` — offline verification workflows

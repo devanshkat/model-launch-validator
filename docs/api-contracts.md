@@ -1,6 +1,6 @@
 # Official API contract review
 
-Reviewed the official references listed in the supplied specification on December 13, 2026 (Pacific time). The following are implementation decisions, not independent guarantees of upstream behavior.
+Reviewed the official references for the OpenRouter API on December 13, 2026 (Pacific time). The following are implementation decisions, not independent guarantees of upstream behavior.
 
 | Contract | Implementation |
 |---|---|
@@ -13,13 +13,13 @@ Reviewed the official references listed in the supplied specification on Decembe
 | [Tool calling](https://openrouter.ai/blog/tutorials/tool-calling/) / [structured output](https://openrouter.ai/blog/tutorials/structured-output-llm/) | Named client function calls, matching tool message IDs, JSON-schema response format; no server tool execution. |
 | [Provider onboarding](https://openrouter.ai/providers/apply), [performance](https://openrouter.ai/blog/insights/evaluate-llm-provider-performance/), [cost tracking](https://openrouter.ai/blog/tutorials/llm-cost-per-customer/) | Public API evaluation is a proxy only; capacity, actual contracts, invoices and production approval remain manual. |
 
-Several API reference URLs redirect to updated page names. No live API call was used to establish compatibility; fixtures are synthetic and use documented field shapes. Parameter and price handling fail closed when support or fee bounds cannot be established. The implementation is intentionally stricter than the API's default routing behavior.
+Several API reference URLs redirect to updated page names. Initial contract checks used synthetic fixtures with documented field shapes. A later bounded live evaluation is documented in the root README. Parameter and price handling fail closed when support or fee bounds cannot be established. The implementation is intentionally stricter than the API's default routing behavior.
 
 ### Conditional pricing compatibility update (2026-12-14)
 
 The model and endpoint pricing parsers now preserve optional `pricing.overrides` entries separately as `pricingOverrides`, following https://openrouter.ai/docs/guides/overview/models#pricing-overrides. Base prices remain unchanged. For preflight spend estimates, the planner takes the maximum advertised value of each fee across every tier (including catalog-level tiers if provided), regardless of token or time conditions. This may overestimate spend and reject some otherwise affordable plans. Unknown nonzero fee types still cause a preflight refusal. The resulting estimate is not a hard billing cap.
 
-The fix was tested offline with synthetic long-context and time-window pricing, malformed overrides, unbounded fees, and a budget refusal. No live inference or Docker build was performed in the patch-generation environment.
+The fix was tested offline with synthetic long-context and time-window pricing, malformed overrides, unbounded fees, and a budget refusal. No live inference or Docker build was performed in the initial offline verification.
 
 ### Catalog isolation and router pricing compatibility
 
