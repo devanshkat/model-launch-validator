@@ -148,13 +148,27 @@ export async function stream(body: ReadableStream<Uint8Array> | null, clock: Clo
         if (!done || !finishReason || !generationId || !actualModel)
             throw new ApiError('truncated', 'Missing stream terminal evidence');
         return {
-            generationId, actualModel, actualProvider, finishReason, text, tools: [...tools.entries()].sort(([a], [b]) => a - b).map(([, v]) => v), ttftMs, lastTextMs, ...u
+            generationId,
+            actualModel,
+            actualProvider,
+            finishReason,
+            text,
+            tools: [...tools.entries()].sort(([a], [b]) => a - b).map(([, v]) => v),
+            ttftMs,
+            lastTextMs,
+            ...u
         };
     }
     catch (e) {
         const error = e instanceof ApiError ? e : new ApiError('malformed_sse', 'Invalid stream event');
         throw new ApiError(error.code === 'response_error' ? 'midstream_error' : error.code, error.message, 200, null, {
-            generationId, actualModel, actualProvider, finishReason, ttftMs, lastTextMs, ...u
+            generationId,
+            actualModel,
+            actualProvider,
+            finishReason,
+            ttftMs,
+            lastTextMs,
+            ...u
         });
     }
 }

@@ -18,7 +18,12 @@ export function usage(v: unknown): Usage {
         cost = Money.from(o.cost).toString();
     }
     return {
-        promptTokens: p, completionTokens: c, totalTokens: t, cachedTokens: cached, costUsd: cost, costSource: cost === null ? 'unknown' : 'usage'
+        promptTokens: p,
+        completionTokens: c,
+        totalTokens: t,
+        cachedTokens: cached,
+        costUsd: cost,
+        costSource: cost === null ? 'unknown' : 'usage'
     };
 }
 export function toolCalls(v: unknown): ToolCall[] {
@@ -52,6 +57,12 @@ export function normal(v: unknown) {
     if (m.content != null && typeof m.content !== 'string')
         throw new Error('Invalid assistant content');
     return {
-        generationId: str(o.id), actualModel: str(o.model), actualProvider: nullableString(o.provider), finishReason: reason, text: (m.content ?? '') as string, tools: toolCalls(m.tool_calls), ...usage(o.usage)
+        generationId: str(o.id),
+        actualModel: str(o.model),
+        actualProvider: nullableString(o.provider),
+        finishReason: reason,
+        text: (m.content ?? '') as string,
+        tools: toolCalls(m.tool_calls),
+        ...usage(o.usage)
     };
 }

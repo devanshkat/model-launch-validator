@@ -75,13 +75,27 @@ export function parseModel(v: unknown): Model {
     const a = obj(o.architecture ?? {});
     const top = obj(o.top_provider ?? {});
     return {
-        id: str(o.id), input: strings(a.input_modalities), output: strings(a.output_modalities), context_length: optionalInt(o.context_length, 'context', 1), max_completion_tokens: optionalInt(top.max_completion_tokens, 'completion cap', 1), supported_parameters: strings(o.supported_parameters), pricing: prices(o.pricing), ...overrideFields(o.pricing)
+        id: str(o.id),
+        input: strings(a.input_modalities),
+        output: strings(a.output_modalities),
+        context_length: optionalInt(o.context_length, 'context', 1),
+        max_completion_tokens: optionalInt(top.max_completion_tokens, 'completion cap', 1),
+        supported_parameters: strings(o.supported_parameters),
+        pricing: prices(o.pricing),
+        ...overrideFields(o.pricing)
     };
 }
 export function parseEndpoint(v: unknown): Endpoint {
     const o = obj(v);
     return {
-        tag: nullableString(o.tag), provider_name: nullableString(o.provider_name), supported_parameters: strings(o.supported_parameters), pricing: prices(o.pricing), ...overrideFields(o.pricing), context_length: optionalInt(o.context_length, 'endpoint context', 1), max_completion_tokens: optionalInt(o.max_completion_tokens, 'endpoint output cap', 1), max_prompt_tokens: optionalInt(o.max_prompt_tokens, 'endpoint prompt cap', 1)
+        tag: nullableString(o.tag),
+        provider_name: nullableString(o.provider_name),
+        supported_parameters: strings(o.supported_parameters),
+        pricing: prices(o.pricing),
+        ...overrideFields(o.pricing),
+        context_length: optionalInt(o.context_length, 'endpoint context', 1),
+        max_completion_tokens: optionalInt(o.max_completion_tokens, 'endpoint output cap', 1),
+        max_prompt_tokens: optionalInt(o.max_prompt_tokens, 'endpoint prompt cap', 1)
     };
 }
 export const textModel = (m: Model) => m.input?.includes('text') === true && m.output?.includes('text') === true;

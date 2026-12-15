@@ -3,13 +3,40 @@ import type { Completion, Fixture, Obj, ToolCall } from '../types.js';
 export const FIXTURE_VERSION = 'launch-fixtures.v1';
 export const PERF_PROMPT = "Write 12 numbered, one-sentence tips for keeping a software project's documentation accurate. Use plain text and no introduction.";
 export const TOOL_PROMPT = 'Call get_weather with city=Paris. After receiving the tool result, reply with exactly 17 C.';
-export const TOOL = { type: 'function', function: { name: 'get_weather', description: 'Synthetic weather fixture', parameters: { type: 'object', properties: { city: { type: 'string' } }, required: ['city'], additionalProperties: false } } };
-export const FORMAT = { type: 'json_schema', json_schema: { name: 'launch_check', strict: true, schema: { type: 'object', properties: { status: { type: 'string', enum: ['ok'] }, count: { type: 'integer' } }, required: ['status', 'count'], additionalProperties: false } } };
+export const TOOL = {
+    type: 'function',
+    function: {
+        name: 'get_weather',
+        description: 'Synthetic weather fixture',
+        parameters: { type: 'object', properties: { city: { type: 'string' } }, required: ['city'], additionalProperties: false }
+    }
+};
+export const FORMAT = {
+    type: 'json_schema',
+    json_schema: {
+        name: 'launch_check',
+        strict: true,
+        schema: {
+            type: 'object',
+            properties: { status: { type: 'string', enum: ['ok'] }, count: { type: 'integer' } },
+            required: ['status', 'count'],
+            additionalProperties: false
+        }
+    }
+};
 export const textMessages = (prompt: string) => [{ role: 'user', content: prompt }];
-export const toolMessages = (call: ToolCall) => [...textMessages(TOOL_PROMPT), { role: 'assistant', content: null, tool_calls: [call] }, { role: 'tool', tool_call_id: call.id, content: '{"temperature_c":17}' }];
+export const toolMessages = (call: ToolCall) => [
+    ...textMessages(TOOL_PROMPT),
+    { role: 'assistant', content: null, tool_calls: [call] },
+    { role: 'tool', tool_call_id: call.id, content: '{"temperature_c":17}' }
+];
 export function probe(id: string, fixture?: Fixture, call?: ToolCall, forced = false): Obj {
     if (id === 'tools.call')
-        return { messages: textMessages(TOOL_PROMPT), tools: [TOOL], ...(forced ? { tool_choice: { type: 'function', function: { name: 'get_weather' } } } : {}) };
+        return {
+            messages: textMessages(TOOL_PROMPT),
+            tools: [TOOL],
+            ...(forced ? { tool_choice: { type: 'function', function: { name: 'get_weather' } } } : {})
+        };
     if (id === 'tools.roundtrip') {
         if (!call)
             throw new Error('Missing tool call');
@@ -24,7 +51,10 @@ export function probe(id: string, fixture?: Fixture, call?: ToolCall, forced = f
     }
     if (id.startsWith('performance.'))
         return { messages: textMessages(PERF_PROMPT), stream: true, stream_options: { include_usage: true } };
-    return { messages: textMessages('Reply with exactly: LAUNCH_OK'), ...(id === 'stream.basic' ? { stream: true, stream_options: { include_usage: true } } : {}) };
+    return {
+        messages: textMessages('Reply with exactly: LAUNCH_OK'),
+        ...(id === 'stream.basic' ? { stream: true, stream_options: { include_usage: true } } : {})
+    };
 }
 export const normalize = (s: string) => s.replace(/\r\n/g, '\n').trim();
 export function matches(text: string, f: Fixture): boolean {

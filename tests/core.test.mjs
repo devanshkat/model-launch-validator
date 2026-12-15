@@ -15,10 +15,34 @@ import { emptyUsage } from '../dist/types.js';
 import { md, redact, sanitize } from '../dist/storage/redact.js';
 const c = parseConfig({ model: MODEL, providers: [PROVIDER] });
 const ds = loadDataset(c);
-const d = { schemaVersion: 1, observedAt: '2026-01-01T00:00:00Z', model: parseModel(syntheticModel), endpoints: [parseEndpoint(syntheticEndpoint)] };
+const d = {
+    schemaVersion: 1,
+    observedAt: '2026-01-01T00:00:00Z',
+    model: parseModel(syntheticModel),
+    endpoints: [parseEndpoint(syntheticEndpoint)]
+};
 test('config defaults, strict keys, caps, overrides, canonical hash', () => {
     assert.deepEqual(parseConfig({}), defaults);
-    for (const v of [{ schemaVersion: 2 }, { unknown: 1 }, { thresholds: { bad: 1 } }, { repetitions: 0 }, { warmups: 6 }, { concurrency: 5 }, { requestsPerMinute: 0 }, { maxRequests: 501 }, { maxEstimatedCostUsd: 0 }, { temperature: 3 }, { thresholds: { minQualityPassRate: 1.1 } }, { thresholds: { maxP95TtftMs: 0 } }, { providers: ['a', 'a'] }, { checks: ['bad'] }, { requiredCapabilities: ['bad'] }, { providers: ['../x'] }, { storeResponseText: 'yes' }, { dataset: 3 }])
+    for (const v of [
+        { schemaVersion: 2 },
+        { unknown: 1 },
+        { thresholds: { bad: 1 } },
+        { repetitions: 0 },
+        { warmups: 6 },
+        { concurrency: 5 },
+        { requestsPerMinute: 0 },
+        { maxRequests: 501 },
+        { maxEstimatedCostUsd: 0 },
+        { temperature: 3 },
+        { thresholds: { minQualityPassRate: 1.1 } },
+        { thresholds: { maxP95TtftMs: 0 } },
+        { providers: ['a', 'a'] },
+        { checks: ['bad'] },
+        { requiredCapabilities: ['bad'] },
+        { providers: ['../x'] },
+        { storeResponseText: 'yes' },
+        { dataset: 3 }
+    ])
         assert.throws(() => parseConfig(v));
     assert.deepEqual(parseConfig({ model: MODEL, providers: ['a'] }, { model: 'x/y', provider: 'b' }).providers, ['b']);
     assert.equal(parseConfig({ model: MODEL }, { model: 'x/y' }).model, 'x/y');
@@ -38,7 +62,12 @@ test('dataset validation and all quality fixtures', () => {
     assert.equal(matches('{"status":"shipped","id":42}', f), true);
     for (const s of ['{"id":"42","status":"shipped"}', '{"id":42,"status":"shipped","extra":1}', '```json\n{}\n```'])
         assert.equal(matches(s, f), false);
-    for (const v of [{ ...ds, cases: [] }, { ...ds, cases: [ds.cases[0], ds.cases[0]] }, { ...ds, cases: [{ ...ds.cases[0], matcher: 'regex' }] }, { ...ds, cases: [{ ...ds.cases[0], expected: 3 }] }])
+    for (const v of [
+        { ...ds, cases: [] },
+        { ...ds, cases: [ds.cases[0], ds.cases[0]] },
+        { ...ds, cases: [{ ...ds.cases[0], matcher: 'regex' }] },
+        { ...ds, cases: [{ ...ds.cases[0], expected: 3 }] }
+    ])
         assert.throws(() => parseDataset(v, 256));
     assert.throws(() => parseDataset(ds, 5));
 });
@@ -60,7 +89,12 @@ test('decimal arithmetic and nearest-rank percentiles', () => {
     assert.equal(percentile([2, 2, 2], 1), 2);
     assert.throws(() => percentile([1], 0));
     assert.deepEqual(stats([3, 1, 2]), {
-        n: 3, min: 1, max: 3, mean: 2, p50: 2, p95: 3
+        n: 3,
+        min: 1,
+        max: 3,
+        mean: 2,
+        p50: 2,
+        p95: 3
     });
     assert.equal(stats([]).mean, null);
 });
@@ -68,7 +102,13 @@ test('catalog exact lookup, paging, metadata and capabilities', async () => {
     const paths = [];
     const get = async (path) => {
         paths.push(path);
-        return path.includes('endpoints') ? { data: { id: MODEL, endpoints: [syntheticEndpoint] } } : { data: [syntheticModel, { ...syntheticModel, id: 'x/image', architecture: { input_modalities: ['image'], output_modalities: ['image'] } }], total_count: 2 };
+        return path.includes('endpoints') ? { data: { id: MODEL, endpoints: [syntheticEndpoint] } } : {
+            data: [
+                syntheticModel,
+                { ...syntheticModel, id: 'x/image', architecture: { input_modalities: ['image'], output_modalities: ['image'] } }
+            ],
+            total_count: 2
+        };
     };
     assert.equal((await catalog(get)).length, 1);
     assert.equal((await discover(get, MODEL)).model.id, MODEL);
@@ -92,12 +132,20 @@ test('catalog exact lookup, paging, metadata and capabilities', async () => {
     assert.equal(parseEndpoint({ ...syntheticEndpoint, tag: null, supported_parameters: null }).tag, null);
 });
 test('catalog pricing overrides are preserved and bounded conservatively', async () => {
-    const pricing = { prompt: '0.001', completion: '0.002', overrides: [
+    const pricing = {
+        prompt: '0.001',
+        completion: '0.002',
+        overrides: [
             { min_prompt_tokens: 200000, prompt: '0.004', completion: '0.003' },
             {
-                utc_start: 1630, utc_end: 30, utc_days: ['monday'], prompt: '0.0005', request: '0.02'
+                utc_start: 1630,
+                utc_end: 30,
+                utc_days: ['monday'],
+                prompt: '0.0005',
+                request: '0.02'
             }
-        ] };
+        ]
+    };
     const rawModel = { ...syntheticModel, pricing };
     const rawEndpoint = { ...syntheticEndpoint, pricing };
     const found = await discover(async (path) => path.includes('endpoints') ? { data: { id: MODEL, endpoints: [rawEndpoint] } } : { data: [rawModel, syntheticModel] }, MODEL);
@@ -107,7 +155,15 @@ test('catalog pricing overrides are preserved and bounded conservatively', async
     assert.equal(estimate(found.endpoints, 10, 10).toString(), '0.09');
     assert.equal(estimate([parseEndpoint({ ...rawEndpoint, pricing: { ...pricing, overrides: [] } })], 10, 10).toString(), '0.03');
     assert.throws(() => makePlan(c, found, ds), /exceeds configured budget/);
-    for (const overrides of [{}, [{ prompt: '-1' }], [{ utc_start: 1260 }], [{ min_prompt_tokens: -1 }], [{ utc_days: ['invalid'] }], [{ utc_end: null }], [{ min_prompt_tokens: null }]])
+    for (const overrides of [
+        {},
+        [{ prompt: '-1' }],
+        [{ utc_start: 1260 }],
+        [{ min_prompt_tokens: -1 }],
+        [{ utc_days: ['invalid'] }],
+        [{ utc_end: null }],
+        [{ min_prompt_tokens: null }]
+    ])
         assert.throws(() => parseModel({ ...rawModel, pricing: { ...pricing, overrides } }));
     assert.throws(() => estimate([parseEndpoint({ ...rawEndpoint, pricing: { ...pricing, overrides: [{ web_search: '0.1' }] } })], 10, 10), /Cannot bound/);
 });
@@ -125,7 +181,12 @@ test('plan preflight, pinned settings, known and unknown support', () => {
     assert.equal(pn.targets[0].items.find(x => x.checkId === 'tools.call').skip, 'not_advertised');
     const req = makePlan(parseConfig({ ...c, requiredCapabilities: ['tools'] }), no, ds);
     assert.equal(req.targets[0].items.find(x => x.checkId === 'tools.call').blocking, true);
-    for (const cfg of [{ ...c, maxRequests: 1 }, { ...c, maxEstimatedCostUsd: .00001 }, { ...c, maxEstimatedPromptTokens: 100 }, { ...c, maxCompletionTokens: 1024, maxEstimatedPromptTokens: 8192 }]) {
+    for (const cfg of [
+        { ...c, maxRequests: 1 },
+        { ...c, maxEstimatedCostUsd: .00001 },
+        { ...c, maxEstimatedPromptTokens: 100 },
+        { ...c, maxCompletionTokens: 1024, maxEstimatedPromptTokens: 8192 }
+    ]) {
         if (cfg.maxCompletionTokens === 1024) {
             assert.throws(() => makePlan(cfg, { ...d, model: { ...d.model, max_completion_tokens: 50 } }, ds));
         }
@@ -184,7 +245,18 @@ test('budget reservation and scheduler rolling window, bounded pool', async () =
 });
 test('compatibility assertions distinguish diagnostic and semantic checks', () => {
     const r = {
-        ...emptyUsage(), generationId: 'g', actualModel: MODEL, actualProvider: 'Example Provider', finishReason: 'stop', text: 'something else', tools: [], elapsedMs: 5, ttftMs: null, lastTextMs: null, httpStatus: 200, warning: null
+        ...emptyUsage(),
+        generationId: 'g',
+        actualModel: MODEL,
+        actualProvider: 'Example Provider',
+        finishReason: 'stop',
+        text: 'something else',
+        tools: [],
+        elapsedMs: 5,
+        ttftMs: null,
+        lastTextMs: null,
+        httpStatus: 200,
+        warning: null
     };
     assert.equal(passed(score('chat.basic', r)), true);
     assert.equal(passed(score('chat.basic', { ...r, text: '' })), false);
@@ -192,7 +264,13 @@ test('compatibility assertions distinguish diagnostic and semantic checks', () =
     const tool = { id: 'call_1', type: 'function', function: { name: 'get_weather', arguments: '{"city":"Paris"}' } };
     const tr = { ...r, finishReason: 'tool_calls', tools: [tool] };
     assert.ok(validateTool(tr));
-    for (const x of [{ ...tr, finishReason: 'stop' }, { ...tr, tools: [] }, { ...tr, tools: [{ ...tool, id: '' }] }, { ...tr, tools: [{ ...tool, function: { name: 'get_weather', arguments: '{"city":"Paris","x":1}' } }] }, { ...tr, tools: [{ ...tool, function: { name: 'get_weather', arguments: 'bad' } }] }])
+    for (const x of [
+        { ...tr, finishReason: 'stop' },
+        { ...tr, tools: [] },
+        { ...tr, tools: [{ ...tool, id: '' }] },
+        { ...tr, tools: [{ ...tool, function: { name: 'get_weather', arguments: '{"city":"Paris","x":1}' } }] },
+        { ...tr, tools: [{ ...tool, function: { name: 'get_weather', arguments: 'bad' } }] }
+    ])
         assert.equal(validateTool(x), false);
     assert.ok(passed(score('tools.roundtrip', { ...r, text: '17 C' })));
     assert.equal(passed(score('tools.roundtrip', r)), false);
@@ -215,7 +293,12 @@ test('fixture transport discovery is independent of network', async () => {
     assert.equal((await discover(p => client.get(p), MODEL)).model.id, MODEL);
 });
 test('mixed catalog excludes dynamic routers and isolates malformed unrelated records', async () => {
-    const router = { ...syntheticModel, id: 'nvidia/switchyard', architecture: { ...syntheticModel.architecture, tokenizer: 'Router' }, pricing: { prompt: '-1', completion: '-1' } };
+    const router = {
+        ...syntheticModel,
+        id: 'nvidia/switchyard',
+        architecture: { ...syntheticModel.architecture, tokenizer: 'Router' },
+        pricing: { prompt: '-1', completion: '-1' }
+    };
     const variable = { ...syntheticModel, id: 'example/variable', pricing: { prompt: '-1', completion: '-1' } };
     const zeroRouter = { ...router, id: 'example/free-router', pricing: { prompt: '0', completion: '0' } };
     const alias = { ...syntheticModel, id: 'example/latest', alias_target: { slug: MODEL } };

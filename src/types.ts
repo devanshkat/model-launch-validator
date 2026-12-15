@@ -117,9 +117,16 @@ export interface Clock {
 }
 export type Transport = (url: string, init: RequestInit) => Promise<Response>;
 export const emptyUsage = (): Usage => ({
-    promptTokens: null, completionTokens: null, totalTokens: null, cachedTokens: null, costUsd: null, costSource: 'unknown'
+    promptTokens: null,
+    completionTokens: null,
+    totalTokens: null,
+    cachedTokens: null,
+    costUsd: null,
+    costSource: 'unknown'
 });
-export const systemClock: Clock = { now: () => performance.now(), sleep: (ms, signal) => new Promise<void>((resolve, reject) => {
+export const systemClock: Clock = {
+    now: () => performance.now(),
+    sleep: (ms, signal) => new Promise<void>((resolve, reject) => {
         if (signal?.aborted) {
             reject(signal.reason);
             return;
@@ -133,7 +140,8 @@ export const systemClock: Clock = { now: () => performance.now(), sleep: (ms, si
             reject(signal?.reason);
         }
         signal?.addEventListener('abort', abort, { once: true });
-    }) };
+    })
+};
 export function obj(value: unknown, label = 'object'): Obj {
     if (!value || typeof value !== 'object' || Array.isArray(value))
         throw new Error(`Invalid ${label}: expected object`);

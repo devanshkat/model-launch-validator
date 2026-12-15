@@ -17,7 +17,13 @@ export function retryAfter(value: string | null, now = Date.now()): number | nul
 }
 export function httpError(r: Response): ApiError {
     const code: Record<number, string> = {
-        400: 'bad_request', 401: 'auth', 402: 'credits', 403: 'forbidden', 404: 'not_found', 408: 'timeout', 429: 'rate_limit'
+        400: 'bad_request',
+        401: 'auth',
+        402: 'credits',
+        403: 'forbidden',
+        404: 'not_found',
+        408: 'timeout',
+        429: 'rate_limit'
     };
     return new ApiError(code[r.status] ?? (r.status >= 500 ? 'server' : 'http'), `HTTP ${r.status}`, r.status, retryAfter(r.headers.get('retry-after')));
 }

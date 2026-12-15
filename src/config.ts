@@ -5,9 +5,34 @@ import { obj, str, arr, int, version, type Capability, type Check, type Dataset,
 export const checks: Check[] = ['metadata', 'chat', 'stream', 'tools', 'structured', 'quality', 'performance'];
 export const mandatory: Check[] = ['metadata', 'chat', 'stream', 'quality', 'performance'];
 export const defaults = {
-    schemaVersion: 1 as const, model: 'openai/gpt-4o-mini', providers: [] as string[], requiredCapabilities: [] as Capability[], checks: [...checks], repetitions: 10, warmups: 1, concurrency: 1, requestsPerMinute: 20, timeoutMs: 45000, maxCompletionTokens: 256, maxEstimatedPromptTokens: 1024, maxRequests: 100, maxEstimatedCostUsd: 1, temperature: 0, dataset: 'datasets/text-quality.v1.json', thresholds: {
-        minPerformanceSuccessRate: .95, minQualityPassRate: .8, maxP95TtftMs: 3000, maxP95LatencyMs: 15000, minPerformanceSamples: 10, maxP95RegressionFraction: .25, maxMeanCostRegressionFraction: .25, maxQualityDropFraction: .10
-    }, outDir: 'runs', storeResponseText: false
+    schemaVersion: 1 as const,
+    model: 'openai/gpt-4o-mini',
+    providers: [] as string[],
+    requiredCapabilities: [] as Capability[],
+    checks: [...checks],
+    repetitions: 10,
+    warmups: 1,
+    concurrency: 1,
+    requestsPerMinute: 20,
+    timeoutMs: 45000,
+    maxCompletionTokens: 256,
+    maxEstimatedPromptTokens: 1024,
+    maxRequests: 100,
+    maxEstimatedCostUsd: 1,
+    temperature: 0,
+    dataset: 'datasets/text-quality.v1.json',
+    thresholds: {
+        minPerformanceSuccessRate: .95,
+        minQualityPassRate: .8,
+        maxP95TtftMs: 3000,
+        maxP95LatencyMs: 15000,
+        minPerformanceSamples: 10,
+        maxP95RegressionFraction: .25,
+        maxMeanCostRegressionFraction: .25,
+        maxQualityDropFraction: .10
+    },
+    outDir: 'runs',
+    storeResponseText: false
 };
 export type Config = typeof defaults;
 function keys(o: Record<string, unknown>, allowed: object) {
@@ -55,7 +80,16 @@ export function parseConfig(raw: unknown, overrides: {
         throw new Error('Invalid provider tag');
     c.checks = unique(c.checks, 'checks', checks) as Check[];
     c.requiredCapabilities = unique(c.requiredCapabilities, 'requiredCapabilities', ['tools', 'structured']) as Capability[];
-    for (const [k, min, max] of [['repetitions', 1, 100], ['warmups', 0, 5], ['concurrency', 1, 4], ['requestsPerMinute', 1, 60], ['timeoutMs', 1, 300000], ['maxCompletionTokens', 1, 1024], ['maxEstimatedPromptTokens', 1, 8192], ['maxRequests', 1, 500]] as const)
+    for (const [k, min, max] of [
+        ['repetitions', 1, 100],
+        ['warmups', 0, 5],
+        ['concurrency', 1, 4],
+        ['requestsPerMinute', 1, 60],
+        ['timeoutMs', 1, 300000],
+        ['maxCompletionTokens', 1, 1024],
+        ['maxEstimatedPromptTokens', 1, 8192],
+        ['maxRequests', 1, 500]
+    ] as const)
         number(c[k], k, min, max, true);
     number(c.maxEstimatedCostUsd, 'maxEstimatedCostUsd', Number.MIN_VALUE, Number.MAX_VALUE);
     number(c.temperature, 'temperature', 0, 2);
@@ -90,7 +124,12 @@ export function parseDataset(raw: unknown, cap: number): Dataset {
     const cases = arr(o.cases).map(v => {
         const f = obj(v);
         keys(f, {
-            id: 0, category: 0, prompt: 0, matcher: 0, expected: 0, maxCompletionTokens: 0
+            id: 0,
+            category: 0,
+            prompt: 0,
+            matcher: 0,
+            expected: 0,
+            maxCompletionTokens: 0
         });
         const matcher = str(f.matcher);
         if (matcher !== 'exact' && matcher !== 'json')
@@ -101,7 +140,12 @@ export function parseDataset(raw: unknown, cap: number): Dataset {
         if (maxCompletionTokens > cap)
             throw new Error('Fixture exceeds configured completion cap');
         return {
-            id: str(f.id), category: str(f.category), prompt: str(f.prompt), matcher: matcher as 'exact' | 'json', expected: f.expected as Json, maxCompletionTokens
+            id: str(f.id),
+            category: str(f.category),
+            prompt: str(f.prompt),
+            matcher: matcher as 'exact' | 'json',
+            expected: f.expected as Json,
+            maxCompletionTokens
         };
     });
     if (!cases.length || cases.length > 100 || new Set(cases.map(x => x.id)).size !== cases.length || cases.some(x => !/^[A-Za-z0-9_-]+$/.test(x.id)))

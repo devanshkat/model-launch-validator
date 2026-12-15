@@ -8,21 +8,29 @@ import re
 MODEL = 'example/launch-model'
 SUITE_VERSION = 'dashboard-defensive-v1'
 
+
 def now() -> datetime:
     return datetime.now(timezone.utc)
 
+
 class StrictModel(BaseModel):
     model_config = ConfigDict(extra='forbid', str_strip_whitespace=True, allow_inf_nan=False)
+
 
 class Category(str, Enum):
     CORE = 'core'
     DEFENSIVE = 'defensive'
 
+
 class RunConfig(StrictModel):
     model: Literal['example/launch-model'] = MODEL
     mode: Literal['demo'] = 'demo'
     scenario: Literal['baseline', 'regressed'] = 'baseline'
-    categories: list[Category] = Field(default_factory=lambda: [Category.CORE, Category.DEFENSIVE], min_length=1, max_length=2)
+    categories: list[Category] = Field(
+        default_factory=lambda: [Category.CORE, Category.DEFENSIVE],
+        min_length=1,
+        max_length=2
+    )
     request_budget: Annotated[int, Field(strict=True, ge=0, le=60)] = 30
     max_duration_seconds: Annotated[int, Field(strict=True, ge=2, le=60)] = 15
 
@@ -35,11 +43,13 @@ class RunConfig(StrictModel):
             raise ValueError('Core suite requires a budget of at least 24 simulated inference requests')
         return self
 
+
 class State(str, Enum):
     QUEUED = 'queued'
     RUNNING = 'running'
     COMPLETED = 'completed'
     FAILED = 'failed'
+
 
 class CheckStatus(str, Enum):
     PASS = 'PASS'
@@ -47,11 +57,13 @@ class CheckStatus(str, Enum):
     ERROR = 'ERROR'
     SKIP = 'SKIP'
 
+
 class ReviewState(str, Enum):
     UNREVIEWED = 'unreviewed'
     CONFIRMED = 'confirmed'
     DISMISSED = 'dismissed'
     NEEDS_INVESTIGATION = 'needs_investigation'
+
 
 class ReviewInput(StrictModel):
     status: ReviewState
@@ -60,20 +72,25 @@ class ReviewInput(StrictModel):
     @field_validator('note')
     @classmethod
     def no_obvious_secrets(cls, value):
-        if re.search(r'(?i)(sk-or-v1-[a-z0-9_-]+|sk-[a-z0-9_-]{16,}|bearer\s+[a-z0-9._-]{12,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)',value):
+        if re.search(
+            r'(?i)(sk-or-v1-[a-z0-9_-]+|sk-[a-z0-9_-]{16,}|bearer\s+[a-z0-9._-]{12,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)',
+            value
+        ):
             raise ValueError('Do not store credentials in review notes')
         return value
+
 
 class Review(ReviewInput):
     result_id: UUID
     updated_at: datetime
+
 
 class Result(StrictModel):
     id: UUID
     run_id: UUID
     case_key: str = Field(max_length=200)
     check: str = Field(max_length=120)
-    category: Literal['metadata','compatibility','quality','warmup','performance','defensive']
+    category: Literal['metadata', 'compatibility', 'quality', 'warmup', 'performance', 'defensive']
     status: CheckStatus
     expected: str = Field(max_length=12000)
     observed: str = Field(max_length=12000)
@@ -81,8 +98,9 @@ class Result(StrictModel):
     evidence: list[str] = Field(default_factory=list, max_length=20)
     elapsed_ms: float | None = Field(default=None, ge=0)
     ttft_ms: float | None = Field(default=None, ge=0)
-    timing_source: Literal['virtual','local','not_measured']
+    timing_source: Literal['virtual', 'local', 'not_measured']
     review: Review | None = None
+
 
 class Metrics(StrictModel):
     passed: int = Field(ge=0)
@@ -103,6 +121,7 @@ class Metrics(StrictModel):
     defensive_passed: int = Field(ge=0)
     defensive_total: int = Field(ge=0)
 
+
 class Run(StrictModel):
     id: UUID
     config: RunConfig
@@ -113,14 +132,16 @@ class Run(StrictModel):
     source: Literal['synthetic'] = 'synthetic'
     suite_version: str = SUITE_VERSION
     engine_run_id: str | None = None
-    engine_verdict: Literal['READY','BLOCKED','REVIEW_REQUIRED'] | None = None
+    engine_verdict: Literal['READY', 'BLOCKED', 'REVIEW_REQUIRED'] | None = None
     metrics: Metrics | None = None
     error: str | None = None
+
 
 class RunStatus(StrictModel):
     id: UUID
     state: State
     error: str | None = None
+
 
 class RunPage(StrictModel):
     items: list[Run]
@@ -128,11 +149,13 @@ class RunPage(StrictModel):
     page: int
     page_size: int
 
+
 class ResultPage(StrictModel):
     items: list[Result]
     total: int
     page: int
     page_size: int
+
 
 class Delta(StrictModel):
     case_key: str
@@ -142,17 +165,19 @@ class Delta(StrictModel):
     baseline_ms: float | None
     candidate_ms: float | None
 
+
 class MetricDelta(StrictModel):
     metric: str
     baseline: float | None
     candidate: float | None
-    outcome: Literal['REGRESSION','NO_REGRESSION','INCONCLUSIVE']
+    outcome: Literal['REGRESSION', 'NO_REGRESSION', 'INCONCLUSIVE']
     reason: str
+
 
 class Comparison(StrictModel):
     baseline: UUID
     candidate: UUID
-    outcome: Literal['REGRESSION','NO_REGRESSION','INCONCLUSIVE']
+    outcome: Literal['REGRESSION', 'NO_REGRESSION', 'INCONCLUSIVE']
     reasons: list[str]
     changes: list[Delta] = Field(default_factory=list)
     metrics: list[MetricDelta] = Field(default_factory=list)

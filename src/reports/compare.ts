@@ -27,7 +27,16 @@ export function compare(a: RunData, b: RunData, allowModelChange = false) {
     for (const k of ['fixtureVersion', 'datasetHash', 'benchmarkPrompt'] as const)
         if (a.plan[k] !== b.plan[k])
             reasons.push(`${k} differs`);
-    for (const k of ['maxCompletionTokens', 'concurrency', 'requestsPerMinute', 'warmups', 'timeoutMs', 'thresholds', 'checks', 'requiredCapabilities'] as const)
+    for (const k of [
+        'maxCompletionTokens',
+        'concurrency',
+        'requestsPerMinute',
+        'warmups',
+        'timeoutMs',
+        'thresholds',
+        'checks',
+        'requiredCapabilities'
+    ] as const)
         if (canonical(a.config[k]) !== canonical(b.config[k]))
             reasons.push(`${k} differs`);
     const metadata: {
@@ -93,7 +102,14 @@ export function compare(a: RunData, b: RunData, allowModelChange = false) {
                 }
             }
             metrics.push({
-                target: label, metric, baseline, candidate, absolute: abs, relative: rel, outcome, reason
+                target: label,
+                metric,
+                baseline,
+                candidate,
+                absolute: abs,
+                relative: rel,
+                outcome,
+                reason
             });
         };
         const latencyOK = old.performance.latency.n >= min && t.performance.latency.n >= min;
@@ -128,7 +144,21 @@ export function compare(a: RunData, b: RunData, allowModelChange = false) {
         reasons.push('Baseline contains unmatched targets');
     const outcome: Outcome = metrics.some(m => m.outcome === 'REGRESSION') ? 'REGRESSION' : reasons.length || !metrics.length || metrics.some(m => m.outcome === 'INCONCLUSIVE') ? 'INCONCLUSIVE' : 'NO_REGRESSION';
     return {
-        schemaVersion: 1, notice: a.manifest.notice ?? b.manifest.notice, baseline: a.manifest.runId, candidate: b.manifest.runId, baselineTimestamp: a.discovery.observedAt, candidateTimestamp: b.discovery.observedAt, crossModel: modelChange, outcome, reasons, metrics, metadata, sampleSizes: { baseline: x.targets.map(t => ({ target: t.target, n: t.performance.latency.n })), candidate: y.targets.map(t => ({ target: t.target, n: t.performance.latency.n })) }
+        schemaVersion: 1,
+        notice: a.manifest.notice ?? b.manifest.notice,
+        baseline: a.manifest.runId,
+        candidate: b.manifest.runId,
+        baselineTimestamp: a.discovery.observedAt,
+        candidateTimestamp: b.discovery.observedAt,
+        crossModel: modelChange,
+        outcome,
+        reasons,
+        metrics,
+        metadata,
+        sampleSizes: {
+            baseline: x.targets.map(t => ({ target: t.target, n: t.performance.latency.n })),
+            candidate: y.targets.map(t => ({ target: t.target, n: t.performance.latency.n }))
+        }
     };
 }
 export function writeComparison(a: RunData, b: RunData, root: string, allow = false) {

@@ -20,7 +20,12 @@ const root = mkdtempSync(join(tmpdir(), 'mlv-tests-'));
 test.after(() => rmSync(root, { recursive: true, force: true }));
 const config = parseConfig({ model: MODEL, providers: [PROVIDER], outDir: root, requestsPerMinute: 60 });
 const ds = loadDataset(config);
-const d = { schemaVersion: 1, observedAt: new Date().toISOString(), model: parseModel(syntheticModel), endpoints: [parseEndpoint(syntheticEndpoint)] };
+const d = {
+    schemaVersion: 1,
+    observedAt: new Date().toISOString(),
+    model: parseModel(syntheticModel),
+    endpoints: [parseEndpoint(syntheticEndpoint)]
+};
 const clone = structuredClone;
 async function execute({ change = false, modify, configChange = {}, discovery = d, signal = new AbortController().signal } = {}) {
     const c = parseConfig({ ...config, ...configChange });
@@ -60,7 +65,17 @@ test('full run and demo evidence: baseline ready, candidate blocked, comparison 
     assert.ok(comp.metrics.some(x => x.metric === 'p95_ttft_ms' && x.outcome === 'REGRESSION'));
     assert.equal(compare(baseline.r, baseline.r).outcome, 'NO_REGRESSION');
     assert.equal(compare(candidate.r, baseline.r).outcome, 'NO_REGRESSION');
-    for (const n of ['manifest.json', 'config.json', 'discovery.json', 'plan.json', 'attempts.jsonl', 'summary.json', 'report.md', 'launch-checklist.md', 'release-notes.md'])
+    for (const n of [
+        'manifest.json',
+        'config.json',
+        'discovery.json',
+        'plan.json',
+        'attempts.jsonl',
+        'summary.json',
+        'report.md',
+        'launch-checklist.md',
+        'release-notes.md'
+    ])
         assert.ok(existsSync(join(baseline.r.dir, n)), n);
     for (const n of ['report.md', 'launch-checklist.md', 'release-notes.md'])
         assert.ok(readFileSync(join(baseline.r.dir, n), 'utf8').includes(NOTICE));
@@ -96,7 +111,11 @@ test('auth, credit, rate limits and budget stop preserve evidence', async () => 
     assert.equal(rate.posts, 1);
     assert.equal(rate.s.verdict, 'REVIEW_REQUIRED');
     const tooMuch = await execute({ modify: () => Response.json({
-            id: 'x', model: MODEL, provider: 'Example Provider', choices: [{ message: { role: 'assistant', content: 'LAUNCH_OK' }, finish_reason: 'stop' }], usage: { prompt_tokens: 1, completion_tokens: 1, total_tokens: 2, cost: 2 }
+            id: 'x',
+            model: MODEL,
+            provider: 'Example Provider',
+            choices: [{ message: { role: 'assistant', content: 'LAUNCH_OK' }, finish_reason: 'stop' }],
+            usage: { prompt_tokens: 1, completion_tokens: 1, total_tokens: 2, cost: 2 }
         }) });
     assert.equal(tooMuch.posts, 1);
     assert.equal(tooMuch.s.verdict, 'REVIEW_REQUIRED');
@@ -104,11 +123,14 @@ test('auth, credit, rate limits and budget stop preserve evidence', async () => 
 });
 test('abort saves partial and prevents subsequent calls', async () => {
     const ac = new AbortController();
-    const a = await execute({ signal: ac.signal, modify: async (f, url, init, n) => {
+    const a = await execute({
+        signal: ac.signal,
+        modify: async (f, url, init, n) => {
             if (n === 2)
                 ac.abort();
             return f(url, init);
-        } });
+        }
+    });
     assert.equal(a.posts, 2);
     assert.equal(a.r.manifest.status, 'interrupted');
     assert.equal(a.s.verdict, 'REVIEW_REQUIRED');
@@ -126,7 +148,11 @@ test('missing telemetry, mismatch, incomplete streams, tool dependency, cost cov
         if (kind === 'error')
             return new Response('', { status: 500 });
         return Response.json({
-            id: 'g', model: MODEL, provider: kind === 'mismatch' ? 'Wrong' : kind === 'missing' ? undefined : 'Example Provider', choices: [{ message: { role: 'assistant', content: kind === 'empty' ? '' : 'LAUNCH_OK' }, finish_reason: 'stop' }], ...(kind === 'missing' ? {} : { usage: { prompt_tokens: 1, completion_tokens: 1, total_tokens: 2, cost: 0 } })
+            id: 'g',
+            model: MODEL,
+            provider: kind === 'mismatch' ? 'Wrong' : kind === 'missing' ? undefined : 'Example Provider',
+            choices: [{ message: { role: 'assistant', content: kind === 'empty' ? '' : 'LAUNCH_OK' }, finish_reason: 'stop' }],
+            ...(kind === 'missing' ? {} : { usage: { prompt_tokens: 1, completion_tokens: 1, total_tokens: 2, cost: 0 } })
         });
     };
     for (const kind of ['mismatch', 'empty', 'error', 'tool']) {
@@ -171,7 +197,13 @@ test('verdict exact threshold boundary and failed quality denominator', () => {
     assert.equal(aggregate(a).verdict, 'REVIEW_REQUIRED');
 });
 test('comparison incompatible dataset, settings, mode, model, missing cost, zero, metadata diff', () => {
-    for (const change of [r => r.plan.datasetHash = 'different', r => r.config.concurrency = 2, r => r.manifest.mode = 'live', r => r.manifest.status = 'incomplete', r => r.plan.targets[0].temperature = null]) {
+    for (const change of [
+        r => r.plan.datasetHash = 'different',
+        r => r.config.concurrency = 2,
+        r => r.manifest.mode = 'live',
+        r => r.manifest.status = 'incomplete',
+        r => r.plan.targets[0].temperature = null
+    ]) {
         const r = clone(candidate.r);
         change(r);
         assert.equal(compare(baseline.r, r).outcome, 'INCONCLUSIVE');
@@ -202,7 +234,16 @@ test('artifact validation and partial JSONL recovery', () => {
     atomicJson(join(dir, 'test.json'), { a: 1 });
     assert.deepEqual(JSON.parse(readFileSync(join(dir, 'test.json'), 'utf8')), { a: 1 });
     assert.equal(readdirSync(dir).length, 1);
-    for (const change of [a => a.schemaVersion = 2, a => a.status = 'bad', a => a.target.mode = 'bad', a => a.elapsedMs = -1, a => a.costUsd = 'NaN', a => a.dispatched = 'x', a => a.responseText = 'x'.repeat(8193), a => a.assertions = [{}]]) {
+    for (const change of [
+        a => a.schemaVersion = 2,
+        a => a.status = 'bad',
+        a => a.target.mode = 'bad',
+        a => a.elapsedMs = -1,
+        a => a.costUsd = 'NaN',
+        a => a.dispatched = 'x',
+        a => a.responseText = 'x'.repeat(8193),
+        a => a.assertions = [{}]
+    ]) {
         const a = clone(baseline.r.attempts[0]);
         change(a);
         assert.throws(() => validateAttempt(a));
@@ -332,10 +373,25 @@ test('audit: stored attempts reject contradictions and preserve valid diagnostic
     const diagnostic = clone(valid);
     diagnostic.assertions.find(a => a.id === 'literal_diagnostic').passed = false;
     assert.equal(validateAttempt(diagnostic).status, 'PASS');
-    for (const change of [a => a.assertions.find(x => x.id === 'terminal').passed = false, a => a.assertions = [], a => a.assertions.push(a.assertions[0]), a => a.totalTokens++, a => a.cachedTokens = a.promptTokens + 1, a => a.costSource = 'unknown', a => a.attribution = 'gateway', a => a.actualModel = 'wrong/model', a => a.actualProvider = null, a => a.httpStatus = 500, a => a.finishReason = 'length', a => a.startedAt = 'invalid', a => a.dispatched = false, a => {
+    for (const change of [
+        a => a.assertions.find(x => x.id === 'terminal').passed = false,
+        a => a.assertions = [],
+        a => a.assertions.push(a.assertions[0]),
+        a => a.totalTokens++,
+        a => a.cachedTokens = a.promptTokens + 1,
+        a => a.costSource = 'unknown',
+        a => a.attribution = 'gateway',
+        a => a.actualModel = 'wrong/model',
+        a => a.actualProvider = null,
+        a => a.httpStatus = 500,
+        a => a.finishReason = 'length',
+        a => a.startedAt = 'invalid',
+        a => a.dispatched = false,
+        a => {
             a.ttftMs = a.elapsedMs + 1;
             a.lastTextMs = a.ttftMs;
-        }]) {
+        }
+    ]) {
         const a = clone(valid);
         change(a);
         assert.throws(() => validateAttempt(a));
@@ -359,13 +415,16 @@ test('audit: stored attempts reject contradictions and preserve valid diagnostic
 test('audit: alternate completion parameter is enforced for every probe, including quality caps', async () => {
     const discovery = clone(d);
     discovery.endpoints[0].supported_parameters = discovery.endpoints[0].supported_parameters.map(p => p === 'max_tokens' ? 'max_completion_tokens' : p);
-    const a = await execute({ discovery, modify: (f, url, init) => {
+    const a = await execute({
+        discovery,
+        modify: (f, url, init) => {
             const b = JSON.parse(init.body);
             assert.ok(!Object.hasOwn(b, 'max_tokens'));
             const fixture = ds.cases.find(q => q.prompt === b.messages[0].content);
             assert.equal(b.max_completion_tokens, fixture?.maxCompletionTokens ?? config.maxCompletionTokens);
             return f(url, init);
-        } });
+        }
+    });
     assert.equal(a.posts, 24);
     assert.equal(a.s.verdict, 'READY');
     assert.equal(a.r.plan.targets[0].completionCapParameter, 'max_completion_tokens');

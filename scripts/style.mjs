@@ -1,4 +1,4 @@
-// Deterministic TypeScript AST printer used because Prettier/ESLint are unavailable here.
+// Keep TypeScript sources and tests in a consistent, deterministic format.
 import ts from 'typescript';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

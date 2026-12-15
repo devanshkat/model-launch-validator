@@ -7,6 +7,11 @@ export function percentile(values: number[], p: number): number | null {
 }
 export function stats(values: number[]) {
     return {
-        n: values.length, min: values.length ? Math.min(...values) : null, max: values.length ? Math.max(...values) : null, mean: values.length ? values.reduce((a, b) => a + b, 0) / values.length : null, p50: percentile(values, .5), p95: percentile(values, .95)
+        n: values.length,
+        min: values.length ? Math.min(...values) : null,
+        max: values.length ? Math.max(...values) : null,
+        mean: values.length ? values.reduce((a, b) => a + b, 0) / values.length : null,
+        p50: percentile(values, .5),
+        p95: percentile(values, .95)
     };
 }
